@@ -260,7 +260,7 @@ $query = "SELECT * FROM `{$GLOBALS['mysql_prefix']}requests` WHERE `status` = 'O
 $result = db_query($query);
 $the_reqs = ($result->num_rows > 0) ? $result->num_rows : "0";
 
-$query = "SELECT * FROM `{$GLOBALS['mysql_prefix']}requests` WHERE `closed` = '' OR `closed` IS NULL";    //    10/23/12
+$query = "SELECT * FROM `{$GLOBALS['mysql_prefix']}requests` WHERE `closed` IS NULL OR `closed` = '0000-00-00 00:00:00'";    //    10/23/12
 $result = db_query($query);
 $the_reqs2 = ($result->num_rows > 0) ? $result->num_rows : "0";
 
