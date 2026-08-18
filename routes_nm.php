@@ -797,7 +797,8 @@ $theAction = ($inWin) ? "routes_nm.php?frm_mode=1" : "routes_nm.php";
 <?php
                 if ($nr_units>0) {
 ?>
-                    <SPAN ID='disp_but' class='plain_centerbuttons text' style='float: none; width: 100px; display: none;' onMouseover='do_hover_centerbuttons(this.id);' onMouseout='do_plain_centerbuttons(this.id);' onClick="<?php print $thefunc;?>;"><SPAN STYLE='float: left;'><?php print get_text("Dispatch");?></SPAN><IMG STYLE='float: right;' SRC='./images/dispatch_small.png' BORDER=0></SPAN>
+                    <?php //	Visible from the outset in this branch: ck_frames() is deliberately not called when frm_mode=1 (line 768), and it is the only caller of show_butts(), which is what would otherwise reveal this button. ?>
+                    <SPAN ID='disp_but' class='plain_centerbuttons text' style='float: none; width: 100px; display: inline-block;' onMouseover='do_hover_centerbuttons(this.id);' onMouseout='do_plain_centerbuttons(this.id);' onClick="<?php print $thefunc;?>;"><SPAN STYLE='float: left;'><?php print get_text("Dispatch");?></SPAN><IMG STYLE='float: right;' SRC='./images/dispatch_small.png' BORDER=0></SPAN>
 <?php
                     }
 ?>
