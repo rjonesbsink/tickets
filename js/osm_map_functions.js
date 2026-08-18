@@ -2833,7 +2833,15 @@ function init_map(theType, lat, lng, icon, initzoom, locale, useOSMAP, control_p
 		var osmUrl = (typeof tileUrl !== 'undefined') ? tileUrl : ((my_Local=="1")? "./_osm/tiles/{z}/{x}/{y}.png": protocol + "{s}.tile.openstreetmap.org/{z}/{x}/{y}.png");
 		var	cmAttr = '';
 		var cmAttr = 'Map data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors';
-		var tileOpts = {attribution: cmAttr};
+		//	Leaflet 0.7 derived the map's maximum zoom from its layers, so it simply
+		//	refused to zoom past a tile layer's limit. In 1.x the map's own maxZoom
+		//	wins and the layer just stops drawing, which showed up as a blank grey
+		//	map at the closest zoom. TileLayer still defaults to maxZoom 18 in both
+		//	versions, while this app sets max_zoom 19-20.
+		//
+		//	maxNativeZoom is the highest zoom the SOURCE actually has (19 for OSM);
+		//	above it Leaflet upscales those tiles instead of drawing nothing.
+		var tileOpts = {attribution: cmAttr, maxZoom: 20, maxNativeZoom: 19};
 		var effectiveMode = (typeof tileMode !== 'undefined') ? tileMode : ((my_Local=="1") ? "offline" : "online");
 		if (effectiveMode == "offline") {
 			// When using local/offline tiles, provide a transparent 1px placeholder for missing tiles.
@@ -3159,7 +3167,15 @@ function init_fsmap(theType, lat, lng, icon, initzoom, locale, useOSMAP, control
 		// Use server-configured tile URL if available, fallback to legacy my_Local check
 		var osmUrl = (typeof tileUrl !== 'undefined') ? tileUrl : ((my_Local=="1")? "./_osm/tiles/{z}/{x}/{y}.png": protocol + "{s}.tile.openstreetmap.org/{z}/{x}/{y}.png");
 		var	cmAttr = '';
-		var fsTileOpts = {attribution: cmAttr};
+		//	Leaflet 0.7 derived the map's maximum zoom from its layers, so it simply
+		//	refused to zoom past a tile layer's limit. In 1.x the map's own maxZoom
+		//	wins and the layer just stops drawing, which showed up as a blank grey
+		//	map at the closest zoom. TileLayer still defaults to maxZoom 18 in both
+		//	versions, while this app sets max_zoom 19-20.
+		//
+		//	maxNativeZoom is the highest zoom the SOURCE actually has (19 for OSM);
+		//	above it Leaflet upscales those tiles instead of drawing nothing.
+		var fsTileOpts = {attribution: cmAttr, maxZoom: 20, maxNativeZoom: 19};
 		var effectiveMode = (typeof tileMode !== 'undefined') ? tileMode : ((my_Local=="1") ? "offline" : "online");
 		if (effectiveMode == "offline") {
 			fsTileOpts.errorTileUrl = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAC0lEQVQI12NgAAIABQABNjN9GQAAAABJRElEQrkJggg==';
@@ -3379,7 +3395,15 @@ function init_minimap(theType, lat, lng, icon, theZoom, locale, useOSMAP) {
 	// Use server-configured tile URL if available, fallback to legacy my_Local check
 	var osmUrl = (typeof tileUrl !== 'undefined') ? tileUrl : ((my_Local=="1")? "../_osm/tiles/{z}/{x}/{y}.png": protocol + "{s}.tile.openstreetmap.org/{z}/{x}/{y}.png");
 	var	cmAttr = 'Map data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors';
-	var miniTileOpts = {attribution: cmAttr};
+	//	Leaflet 0.7 derived the map's maximum zoom from its layers, so it simply
+	//	refused to zoom past a tile layer's limit. In 1.x the map's own maxZoom
+	//	wins and the layer just stops drawing, which showed up as a blank grey
+	//	map at the closest zoom. TileLayer still defaults to maxZoom 18 in both
+	//	versions, while this app sets max_zoom 19-20.
+	//
+	//	maxNativeZoom is the highest zoom the SOURCE actually has (19 for OSM);
+	//	above it Leaflet upscales those tiles instead of drawing nothing.
+	var miniTileOpts = {attribution: cmAttr, maxZoom: 20, maxNativeZoom: 19};
 	var effectiveMode = (typeof tileMode !== 'undefined') ? tileMode : ((my_Local=="1") ? "offline" : "online");
 	if (effectiveMode == "offline") {
 		miniTileOpts.errorTileUrl = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAC0lEQVQI12NgAAIABQABNjN9GQAAAABJRElEQrkJggg==';
