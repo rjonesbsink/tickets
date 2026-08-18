@@ -2126,7 +2126,7 @@ if($in_win) {
             <LEGEND class='text_large text_bold'>Call History</LEGEND>
             <DIV style='position: relative;'>
                 <LABEL for="911" onmouseout="UnTip()" onmouseover="Tip('<?php print $titles["_911"];?>');"><?php print get_text("911 Contacted"); ?>:
-                <SPAN id='now_but' CLASS='plain text' style='width: auto; display: inline; float: right;' onMouseover='do_hover(this.id);' onMouseout='do_plain(this.id);' onClick="javascript:var now = new Date(); document.add.frm_nine_one_one.value=now.getDate()+'/' + (now.getMonth()+1) + '/' + now.getFullYear() + ' ' + now.getHours() + ':' + now.getMinutes() + ':' + now.getSeconds();">Now</SPAN>
+                <SPAN id='now_but' CLASS='plain text' style='width: auto; display: inline; float: right;' onMouseover='do_hover(this.id);' onMouseout='do_plain(this.id);' onClick="javascript:var now = new Date(); var p = function(n){return (n < 10 ? '0' : '') + n;}; document.add.frm_nine_one_one.value=p(now.getMonth()+1) + '/' + p(now.getDate()) + '/' + now.getFullYear() + ' ' + p(now.getHours()) + ':' + p(now.getMinutes()) + ':' + p(now.getSeconds());">Now</SPAN>
                 </LABEL>
                 <INPUT id='911' NAME="frm_nine_one_one" tabindex=100 SIZE="56" TYPE="text" VALUE="" MAXLENGTH="96" />&nbsp;
                 <BR />

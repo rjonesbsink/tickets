@@ -497,7 +497,7 @@ $output .= "<LEGEND class='text_large text_bold'>Call History</LEGEND>";
 $output .= "<DIV style='position: relative;'>";
 $output .= "<LABEL for='911' onmouseout='UnTip();' onmouseover=\"Tip('" . $titles['_911'] . "');\">" . get_text('911 Contacted') . ":</LABEL>";
 $output .= "<INPUT id='911' NAME='frm_nine_one_one' tabindex=100 SIZE='56' TYPE='text' VALUE='' MAXLENGTH='96' />&nbsp;";
-$output .= "<SPAN id='now_but' CLASS='plain text' style='width: auto; display: inline; float: right;' onMouseover='do_hover(this.id);' onMouseout='do_plain(this.id);' onClick=\"javascript:var now = new Date(); document.add.frm_nine_one_one.value=now.getDate()+'/' + (now.getMonth()+1) + '/' + now.getFullYear() + ' ' + now.getHours() + ':' + now.getMinutes() + ':' + now.getSeconds();\">Now</SPAN>";
+$output .= "<SPAN id='now_but' CLASS='plain text' style='width: auto; display: inline; float: right;' onMouseover='do_hover(this.id);' onMouseout='do_plain(this.id);' onClick=\"javascript:var now = new Date(); var p = function(n){return (n < 10 ? '0' : '') + n;}; document.add.frm_nine_one_one.value=p(now.getMonth()+1) + '/' + p(now.getDate()) + '/' + now.getFullYear() + ' ' + p(now.getHours()) + ':' + p(now.getMinutes()) + ':' + p(now.getSeconds());\">Now</SPAN>";
 $output .= "<BR />";
 $output .= "<LABEL for='comments' onmouseout='UnTip();' onmouseover=\"Tip('" . $titles['_disp'] . "');\">" . $disposition . ":</LABEL>";
 $output .= "<TEXTAREA id='comments' NAME='frm_comments' COLS='45' ROWS='2' WRAP='virtual'></TEXTAREA>";
