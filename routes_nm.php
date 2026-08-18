@@ -844,7 +844,9 @@ $theAction = ($inWin) ? "routes_nm.php?frm_mode=1" : "routes_nm.php";
 ?>
             <IMG SRC="markers/up.png" BORDER=0  onclick = "location.href = '#page_top';" STYLE = 'position: fixed; bottom: 10px; left: 10px;'/><br />
         </DIV>
-        <DIV ID="middle_col" style='position: relative; left: 40px; width: 110px; float: left;'>&nbsp;
+        <?php //	Match #rightcol's offset so the buttons line up with the ticket/log
+        //	heading beside them rather than floating above it. ?>
+        <DIV ID="middle_col" style='position: relative; left: 40px; width: 110px; float: left; top: <?php print ($inWin == 1) ? "70px" : "10px"; ?>;'>&nbsp;
 <?php
             if($inWin == 0) {
                 if ((array_key_exists('frm_mode', $_GET)) && ($_GET['frm_mode']==1)) {
