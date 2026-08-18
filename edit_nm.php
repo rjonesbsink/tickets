@@ -879,7 +879,7 @@ require_once './incs/links.inc.php';
                                         <A CLASS='td_label text' HREF='#' TITLE='911 contact information'><?php print get_text("911 Contacted");?></A>:&nbsp;
                                     </TD>
                                     <TD CLASS='td_data text'>
-                                        <INPUT SIZE='56' TYPE='text' NAME='frm_nine_one_one' VALUE='{$row['nine_one_one']}' MAXLENGTH='96' />
+                                        <INPUT SIZE='56' TYPE='text' NAME='frm_nine_one_one' VALUE="<?php print $row['nine_one_one'];?>" MAXLENGTH='96' />
                                     </TD>
                                 </TR>
 <?php
