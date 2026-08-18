@@ -48,7 +48,7 @@ function add_allocation($id, $type, $skill_id, $completed, $refresh, $freq) {
 <meta http-equiv=�X-UA-Compatible� content=�IE=EmulateIE7" />
 <META HTTP-EQUIV="Script-date" CONTENT="<?php print date("n/j/y G:i", filemtime(basename(__FILE__)));?>">
 <LINK REL=StyleSheet HREF="../stylesheet.php?version=<?php print time();?>" TYPE="text/css">
-<link rel="stylesheet" href="../js/leaflet/leaflet.css" />
+<link rel="stylesheet" href="../js/leaflet1/leaflet.css" />
 <!--[if lte IE 8]>
      <link rel="stylesheet" href="./js/leaflet/leaflet.ie.css" />
 <![endif]-->

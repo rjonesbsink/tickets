@@ -523,7 +523,7 @@ $dis =  ($disallow)? "DISABLED ": "";                // 4/1/11 -
 <META HTTP-EQUIV="Content-Script-Type"    CONTENT="application/x-javascript">
 <META HTTP-EQUIV="Script-date" CONTENT="<?php print date("n/j/y G:i", filemtime(basename(__FILE__)));?>"> <!-- 7/7/09 -->
 <LINK REL=StyleSheet HREF="stylesheet.php?version=<?php print time();?>" TYPE="text/css">        <!-- 3/15/11 -->
-<link rel="stylesheet" href="./js/leaflet/leaflet.css" />
+<link rel="stylesheet" href="./js/leaflet1/leaflet.css" />
 <!--[if lte IE 8]>
      <link rel="stylesheet" href="./js/leaflet/leaflet.ie.css" />
 <![endif]-->
@@ -537,7 +537,8 @@ $dis =  ($disallow)? "DISABLED ": "";                // 4/1/11 -
 <SCRIPT SRC="./js/form_validate.js" TYPE="application/x-javascript"></SCRIPT>
 <script src="./js/proj4js.js"></script>
 <script src="./js/proj4-compressed.js"></script>
-<script src="./js/leaflet/leaflet.js"></script>
+<script src="./js/leaflet1/leaflet.js"></script>
+<script src="./js/leaflet1/leaflet-compat.js"></script>
 <script src="./js/proj4leaflet.js"></script>
 <script src="./js/leaflet/KML.js"></script>
 <script src="./js/leaflet/gpx.js"></script>

@@ -133,7 +133,8 @@ require_once '../incs/all_forms_js_variables.inc.php';
 <SCRIPT TYPE="application/x-javascript" SRC="../js/jss.js"></SCRIPT>
 <SCRIPT TYPE="application/x-javascript" SRC="../js/misc_function.js"></SCRIPT>
 <SCRIPT TYPE="application/x-javascript" SRC="../js/domready.js"></script>
-<script src="../js/leaflet/leaflet.js"></script>
+<script src="../js/leaflet1/leaflet.js"></script>
+<script src="../js/leaflet1/leaflet-compat.js"></script>
 <script src="../js/proj4js.js"></script>
 <script src="../js/proj4-compressed.js"></script>
 <script src="../js/proj4leaflet.js"></script>

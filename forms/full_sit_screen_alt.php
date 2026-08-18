@@ -67,7 +67,7 @@ $routesUnits = (($locale == 0) || ($locale == 1)) ? 'imperial' : 'metric';
     <META HTTP-EQUIV="Pragma" CONTENT="NO-CACHE" />
     <META HTTP-EQUIV="Content-Script-Type"    CONTENT="application/x-javascript" />
     <LINK REL=StyleSheet HREF="stylesheet.php?version=<?php print time();?>" TYPE="text/css">
-    <link rel="stylesheet" href="./js/leaflet/leaflet.css" />
+    <link rel="stylesheet" href="./js/leaflet1/leaflet.css" />
     <!--[if lte IE 8]>
          <link rel="stylesheet" href="./js/leaflet/leaflet.ie.css" />
     <![endif]-->
@@ -93,7 +93,8 @@ $routesUnits = (($locale == 0) || ($locale == 1)) ? 'imperial' : 'metric';
     <script src="./js/json2.js"></script>
     <script src="./js/proj4js.js"></script>
     <script src="./js/proj4-compressed.js"></script>
-    <script src="./js/leaflet/leaflet.js"></script>
+    <script src="./js/leaflet1/leaflet.js"></script>
+<script src="./js/leaflet1/leaflet-compat.js"></script>
     <script src="./js/leaflet/leaflet-routing-machine.js"></script>
     <script src="./js/L.Graticule.js" type="application/x-javascript"></script>
     <script src="./js/leaflet-providers.js" type="application/x-javascript"></script>

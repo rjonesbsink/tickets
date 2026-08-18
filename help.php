@@ -28,7 +28,7 @@ $disposition = get_text("Disposition");                // 12/1/10
 <META HTTP-EQUIV="Pragma" CONTENT="NO-CACHE" />
 <META HTTP-EQUIV="Content-Script-Type"    CONTENT="application/x-javascript" />
 <LINK REL=StyleSheet HREF="stylesheet.php?version=<?php print time();?>" TYPE="text/css">
-<link rel="stylesheet" href="./js/leaflet/leaflet.css" />
+<link rel="stylesheet" href="./js/leaflet1/leaflet.css" />
 <!--[if lte IE 8]>
      <link rel="stylesheet" href="./js/leaflet/leaflet.ie.css" />
 <![endif]-->

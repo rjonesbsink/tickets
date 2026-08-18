@@ -56,7 +56,7 @@ $mapmode = $_GET['mapmode'] ?? $_POST['mapmode'] ?? null;
     <META HTTP-EQUIV="Content-Script-Type"    CONTENT="application/x-javascript">
     <META HTTP-EQUIV="Script-date" CONTENT="<?php print date("n/j/y G:i", filemtime(basename(__FILE__)));?>">
     <LINK REL=StyleSheet HREF="stylesheet.php?version=<?php print time();?>" TYPE="text/css">
-    <link rel="stylesheet" href="./js/leaflet/leaflet.css" />
+    <link rel="stylesheet" href="./js/leaflet1/leaflet.css" />
     <!--[if lte IE 8]>
          <link rel="stylesheet" href="./js/leaflet/leaflet.ie.css" />
     <![endif]-->
@@ -68,7 +68,8 @@ $mapmode = $_GET['mapmode'] ?? $_POST['mapmode'] ?? null;
     <SCRIPT src="./js/usng.js"></SCRIPT>
     <SCRIPT src="./js/proj4js.js"></SCRIPT>
     <SCRIPT src="./js/proj4-compressed.js"></SCRIPT>
-    <SCRIPT src="./js/leaflet/leaflet.js"></SCRIPT>
+    <SCRIPT src="./js/leaflet1/leaflet.js"></SCRIPT>
+    <SCRIPT src="./js/leaflet1/leaflet-compat.js"></SCRIPT>
     <SCRIPT src="./js/proj4leaflet.js"></SCRIPT>
     <SCRIPT src="./js/leaflet/KML.js"></SCRIPT>
     <script src="./js/leaflet/gpx.js"></script>

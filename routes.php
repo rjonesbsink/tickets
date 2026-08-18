@@ -157,7 +157,7 @@ function get_icon_legend (){            // returns legend string - 1/1/09
     <META HTTP-EQUIV="Script-date" CONTENT="<?php print date("n/j/y G:i", filemtime(basename(__FILE__)));?>" />
     <meta http-equiv="X-UA-Compatible" content="IE=EmulateIE7"/>
     <LINK REL=StyleSheet HREF="stylesheet.php?version=<?php print time();?>" TYPE="text/css">
-    <link rel="stylesheet" href="./js/leaflet/leaflet.css" />
+    <link rel="stylesheet" href="./js/leaflet1/leaflet.css" />
     <!--[if lte IE 8]>
          <link rel="stylesheet" href="./js/leaflet/leaflet.ie.css" />
     <![endif]-->
@@ -507,7 +507,8 @@ else {
     <SCRIPT SRC="./js/json2.js"></SCRIPT>
     <script src="./js/proj4js.js"></script>
     <script src="./js/proj4-compressed.js"></script>
-    <script src="./js/leaflet/leaflet.js"></script>
+    <script src="./js/leaflet1/leaflet.js"></script>
+<script src="./js/leaflet1/leaflet-compat.js"></script>
     <script src="./js/leaflet/leaflet-routing-machine.js"></script>
     <script src="./js/proj4leaflet.js"></script>
     <script src="./js/leaflet/KML.js"></script>

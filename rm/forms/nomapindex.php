@@ -59,7 +59,8 @@ $day_night = "Day";
     .detail_page { z-index: 5; text-align: left; height: 60%; overflow-y: auto; overflow-x: hidden; display: none; background-color: #EFEFEF; margin: 10px; }
 </style>
 <script src="../js/misc_function.js" type="text/javascript"></script>
-<script src="../js/leaflet/leaflet.js"></script>
+<script src="../js/leaflet1/leaflet.js"></script>
+<script src="../js/leaflet1/leaflet-compat.js"></script>
 <SCRIPT SRC="../js/usng.js" TYPE="text/javascript"></SCRIPT>
 <SCRIPT SRC='../js/osgb.js' TYPE="text/javascript"></SCRIPT>
 <SCRIPT SRC='../js/jscoord.js' TYPE="text/javascript"></SCRIPT>

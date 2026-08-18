@@ -41,7 +41,7 @@ $tiles = dirToArray('./_osm/tiles');
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 <title>Tickets Map Configuration</title>
-<link rel="stylesheet" href="./js/leaflet/leaflet.css" />
+<link rel="stylesheet" href="./js/leaflet1/leaflet.css" />
 <!--[if lte IE 8]>
      <link rel="stylesheet" href="./js/leaflet/leaflet.ie.css" />
 <![endif]-->
@@ -73,7 +73,8 @@ $tiles = dirToArray('./_osm/tiles');
     .bannertext {position: relative; left: 5%; background: #707070; color: #FFFFFF; font-size: 24px; font-weight: bold; text-align: center;}
 </style>
 <script src="./js/misc_function.js" type="application/x-javascript"></script>
-<script src="./js/leaflet/leaflet.js"></script>
+<script src="./js/leaflet1/leaflet.js"></script>
+<script src="./js/leaflet1/leaflet-compat.js"></script>
 <script type="application/x-javascript" src="./js/L.Graticule.js"></script>
 <SCRIPT>
     window.onresize=function(){set_size()};

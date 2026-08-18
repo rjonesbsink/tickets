@@ -239,7 +239,7 @@ function dump_db()
     <META HTTP-EQUIV="Content-Script-Type" CONTENT="application/x-javascript">
     <META HTTP-EQUIV="Script-date" CONTENT="<?php print date("n/j/y G:i", filemtime(basename(__FILE__))); ?>">
     <LINK REL=StyleSheet HREF="stylesheet.php?version=<?php print time(); ?>" TYPE="text/css"><!-- 3/15/11 -->
-    <link rel="stylesheet" href="./js/leaflet/leaflet.css"/>
+    <link rel="stylesheet" href="./js/leaflet1/leaflet.css"/>
     <!--[if lte IE 8]>
     <link rel="stylesheet" href="./js/leaflet/leaflet.ie.css"/>
     <![endif]-->
@@ -289,7 +289,8 @@ function dump_db()
     <script type="application/x-javascript" src="./js/osm_map_functions.js<?php if(function_exists('js_ver')) print js_ver('js/osm_map_functions.js');?>"></script>
     <script src="./js/proj4js.js"></script>
     <script src="./js/proj4-compressed.js"></script>
-    <script src="./js/leaflet/leaflet.js"></script>
+    <script src="./js/leaflet1/leaflet.js"></script>
+<script src="./js/leaflet1/leaflet-compat.js"></script>
     <script src="./js/proj4leaflet.js"></script>
     <script src="./js/leaflet/KML.js"></script>
     <script src="./js/leaflet/gpx.js"></script>

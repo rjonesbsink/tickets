@@ -6,7 +6,7 @@
 <title>Tickets Mobile Screen</title>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<link rel="stylesheet" href="../js/leaflet/leaflet.css" />
+<link rel="stylesheet" href="../js/leaflet1/leaflet.css" />
 <!--[if lte IE 8]>
      <link rel="stylesheet" href="../js/leaflet/leaflet.ie.css" />
 <![endif]-->
@@ -68,7 +68,8 @@
     .lists {z-index: 5; text-align: left; overflow-y: auto; overflow-x: auto; display: block; background-color: #EFEFEF; margin: 10px; }
     .detail_page { z-index: 5; text-align: left; height: 60%; overflow-y: auto; overflow-x: hidden; display: none; background-color: #EFEFEF; margin: 10px; }
 </style>
-<script src="../js/leaflet/leaflet.js"></script>
+<script src="../js/leaflet1/leaflet.js"></script>
+<script src="../js/leaflet1/leaflet-compat.js"></script>
 <script src="../js/misc_function.js" type="text/javascript"></script>
 <SCRIPT SRC="../js/usng.js" TYPE="text/javascript"></SCRIPT>
 <SCRIPT SRC='../js/jscoord.js' TYPE="text/javascript"></SCRIPT>

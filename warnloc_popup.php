@@ -41,7 +41,7 @@ $lng = $row['lng'];
 <html xmlns="http://www.w3.org/1999/xhtml">
     <HEAD><TITLE>Location Warning Details</TITLE>
     <LINK REL=StyleSheet HREF="stylesheet.php?version=<?php print time();?>" TYPE="text/css">
-    <link rel="stylesheet" href="./js/leaflet/leaflet.css" />
+    <link rel="stylesheet" href="./js/leaflet1/leaflet.css" />
     <!--[if lte IE 8]>
          <link rel="stylesheet" href="./js/leaflet/leaflet.ie.css" />
     <![endif]-->
@@ -72,7 +72,8 @@ $lng = $row['lng'];
     <SCRIPT SRC="./js/messaging.js" TYPE="application/x-javascript"></SCRIPT><!-- 10/23/12-->
     <script src="./js/proj4js.js"></script>
     <script src="./js/proj4-compressed.js"></script>
-    <script src="./js/leaflet/leaflet.js"></script>
+    <script src="./js/leaflet1/leaflet.js"></script>
+<script src="./js/leaflet1/leaflet-compat.js"></script>
     <script src="./js/proj4leaflet.js"></script>
     <script src="./js/leaflet/KML.js"></script>
     <script src="./js/leaflet/gpx.js"></script>

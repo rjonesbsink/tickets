@@ -45,7 +45,7 @@ while ($row_users2 = stripslashes_deep($result_users2->fetch_assoc()))     {
 <title>Tickets Websocket Monitor</title>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<link rel="stylesheet" href="./js/leaflet/leaflet.css" />
+<link rel="stylesheet" href="./js/leaflet1/leaflet.css" />
 <!--[if lte IE 8]>
      <link rel="stylesheet" href="./js/leaflet/leaflet.ie.css" />
 <![endif]-->

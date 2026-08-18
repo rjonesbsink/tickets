@@ -50,7 +50,8 @@ $gmaps_ok = ($key_str) ? 1 : 0;
     <script type="application/x-javascript" src="../js/osm_map_functions.js<?php if(function_exists('js_ver')) print js_ver('js/osm_map_functions.js');?>"></script>
     <SCRIPT TYPE="application/x-javascript" SRC="../js/misc_function.js"></SCRIPT>
     <SCRIPT TYPE="application/x-javascript" SRC="../js/domready.js"></script>
-    <script src="../js/leaflet/leaflet.js"></script>
+    <script src="../js/leaflet1/leaflet.js"></script>
+<script src="../js/leaflet1/leaflet-compat.js"></script>
     <script src="../js/proj4js.js"></script>
     <script src="../js/proj4-compressed.js"></script>
     <script src="../js/proj4leaflet.js"></script>

@@ -345,7 +345,7 @@ unset ($result2);
 <META HTTP-EQUIV="Script-date" CONTENT="<?php print date("n/j/y G:i", filemtime(basename(__FILE__)));?>"> <!-- 7/7/09 -->
 <!--  onFocus="LL_showinfo(1)" onBlur="LL_hideallinfo()" -->
 <LINK REL=StyleSheet HREF="stylesheet.php?version=<?php print time();?>" TYPE="text/css">    <!-- 3/15/11 -->
-<link rel="stylesheet" href="./js/leaflet/leaflet.css" />
+<link rel="stylesheet" href="./js/leaflet1/leaflet.css" />
 <!--[if lte IE 8]>
      <link rel="stylesheet" href="./js/leaflet/leaflet.ie.css" />
 <![endif]-->
@@ -373,7 +373,8 @@ if (($func == "c")||($func == "u")) {            // not required for all functio
 <SCRIPT TYPE="application/x-javascript" SRC="./js/misc_function.js"></SCRIPT>
 <SCRIPT TYPE="application/x-javascript" SRC="./js/domready.js"></script>
 <SCRIPT SRC="./js/messaging.js" TYPE="application/x-javascript"></SCRIPT>
-<script src="./js/leaflet/leaflet.js"></script>
+<script src="./js/leaflet1/leaflet.js"></script>
+<script src="./js/leaflet1/leaflet-compat.js"></script>
 <script src="./js/proj4js.js"></script>
 <script src="./js/proj4-compressed.js"></script>
 <script src="./js/proj4leaflet.js"></script>

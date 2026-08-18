@@ -106,7 +106,7 @@ $lng = $row['lng'];
 <head>
 <title>Responder Assistance Request Popup</title>
 <LINK REL=StyleSheet HREF="../stylesheet.php?version=<?php print time();?>" TYPE="text/css">
-<link rel="stylesheet" href="../js/leaflet/leaflet.css" />
+<link rel="stylesheet" href="../js/leaflet1/leaflet.css" />
 <!--[if lte IE 8]>
      <link rel="stylesheet" href="../js/leaflet/leaflet.ie.css" />
 <![endif]-->
@@ -138,7 +138,8 @@ $lng = $row['lng'];
 <SCRIPT TYPE="application/x-javascript" SRC="../js/domready.js"></script>
 <script src="../js/proj4js.js"></script>
 <script src="../js/proj4-compressed.js"></script>
-<script src="../js/leaflet/leaflet.js"></script>
+<script src="../js/leaflet1/leaflet.js"></script>
+<script src="../js/leaflet1/leaflet-compat.js"></script>
 <script src="../js/proj4leaflet.js"></script>
 <script src="../js/leaflet/KML.js"></script>
 <script src="../js/leaflet/gpx.js"></script>
