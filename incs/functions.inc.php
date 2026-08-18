@@ -5816,7 +5816,6 @@ function get_mdb_status_select($selectname, $selected=null) {
     }
 
 if(checkColExists('std_msgs', 'name')) {$std_messages = get_standard_messages();}
-?>
 
 /**
  *	Cache-busting suffix for a local script.
@@ -5831,3 +5830,5 @@ function js_ver($file) {
 	$p = realpath(__DIR__ . '/../' . ltrim($file, './'));
 	return $p ? ('?v=' . filemtime($p)) : '';
 	}
+
+?>
