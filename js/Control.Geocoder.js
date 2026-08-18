@@ -342,10 +342,10 @@
 		//	policy). A JSONP <script> load cannot set that header itself. Falls
 		//	back to calling Nominatim directly if the proxy is not available.
 		_endpoint: function(ep) {
-			if (typeof window !== 'undefined' && window.GeocodeProxyUrl) {
+			if (typeof window !== 'undefined' && window.GeocodeProxyUrl && window.GeocodeProxySession) {
 				return {
 					url: window.GeocodeProxyUrl,
-					extra: {ep: ep, session: (window.sess_id || '')}
+					extra: {ep: ep, session: (window.GeocodeProxySession || '')}
 				};
 			}
 			return {url: this.options.serviceUrl + ep, extra: {}};

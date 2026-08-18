@@ -260,6 +260,9 @@ var GeocodeProxyUrl = "<?php
 		: '';
 	print rtrim($__gp_base, '/') . '/geocode_proxy.php';
 ?>";
+//	secure_page() compares against MD5($_SESSION['id']), while var sess_id
+//	above is the raw value -- the ajax callers all MD5 it at the call site.
+var GeocodeProxySession = "<?php print MD5($sess_id); ?>";
 var BingKey = "<?php print get_variable('bing_api_key');?>";
 var GoogleKey = "<?php print get_variable('gmaps_api_key');?>";
 var openspace_api = "<?php print get_variable('openspace_api');?>";
