@@ -91,7 +91,7 @@ while ($row = stripslashes_deep($result->fetch_assoc())) {
     <SCRIPT TYPE="application/x-javascript" SRC="./js/jss.js"></SCRIPT>
     <SCRIPT TYPE="application/x-javascript" SRC="./js/misc_function.js"></SCRIPT>
 <SCRIPT>
-    window.onresize=function(){set_size()};
+    window.onresize=function(){set_size();<?php if ($inWin == 1) { print " if (typeof align_dispatch_buttons == 'function') {align_dispatch_buttons();}"; } ?>};
 
     try {
         parent.frames["upper"].document.getElementById("whom").innerHTML  = "<?php print $_SESSION['user'];?>";
@@ -572,6 +572,33 @@ else {        // 201-439
         return (j>0) ? j: false;
         }        // end function min()
 
+    //	Centre the Dispatch/Cancel column on the Log: bar in #rightcol.
+    //
+    //	The bar sits below the incident block, whose height varies with the
+    //	synopsis, so a fixed offset only lines up for one ticket. The row is
+    //	emitted by do_ticket_wm() without an id (and from whichever functions_major
+    //	variant $_SESSION['fmp'] selected), so it is found by its text instead.
+    function align_dispatch_buttons() {
+        var mid = document.getElementById('middle_col');
+        var right = document.getElementById('rightcol');
+        if (!mid || !right) {return;}
+
+        var cells = right.getElementsByTagName('TD');
+        var target = null;
+        for (var i = 0; i < cells.length; i++) {
+            var txt = cells[i].textContent || cells[i].innerText || '';
+            if (txt.replace(/^\s+/, '').indexOf('Log:') === 0) {target = cells[i]; break;}
+            }
+        if (!target) {return;}
+
+        var midBox = mid.getBoundingClientRect();
+        var tgtBox = target.getBoundingClientRect();
+        if (!midBox.height || !tgtBox.height) {return;}
+
+        var delta = (tgtBox.top + tgtBox.height / 2) - (midBox.top + midBox.height / 2);
+        var current = parseFloat(mid.style.top) || 0;
+        mid.style.top = (current + delta) + 'px';
+        }
     function ck_frames() {        // onLoad = "ck_frames()"
         if(self.location.href==parent.location.href) {
             self.location.href = 'index.php';
@@ -786,7 +813,7 @@ $addr = get_addr();
 $theAction = ($inWin) ? "routes_nm.php?frm_mode=1" : "routes_nm.php";
 ?>
 
-<BODY onLoad = "do_notify(); <?php print $ck_frames_str;?>">
+<BODY onLoad = "do_notify(); <?php print $ck_frames_str;?><?php if ($inWin == 1) { print ' align_dispatch_buttons();'; } ?>">
 <A NAME='page_top'>
     <DIV id = "outer" style='position: absolute; left: 0px; width: 90%;'>
 <?php
@@ -845,11 +872,10 @@ $theAction = ($inWin) ? "routes_nm.php?frm_mode=1" : "routes_nm.php";
             <IMG SRC="markers/up.png" BORDER=0  onclick = "location.href = '#page_top';" STYLE = 'position: fixed; bottom: 10px; left: 10px;'/><br />
         </DIV>
         <?php //	Drops the Dispatch/Cancel pair level with the Log: bar in #rightcol.
-        //	Measured against a rendered popup: the pair centred ~112px above it.
-        //	Fixed offset, so it tracks the Log: bar only while the incident block
-        //	above it keeps its usual height -- a long synopsis will push the bar
-        //	down and the buttons will sit high again. ?>
-        <DIV ID="middle_col" style='position: relative; left: 40px; width: 110px; float: left; top: <?php print ($inWin == 1) ? "182px" : "10px"; ?>;'>&nbsp;
+        //	This is only the starting position; align_dispatch_buttons() below
+        //	re-centres the column against the Log: bar once the page has laid out,
+        //	since that bar's position depends on the height of the incident block. ?>
+        <DIV ID="middle_col" style='position: relative; left: 40px; width: 110px; float: left; top: <?php print ($inWin == 1) ? "70px" : "10px"; ?>;'>&nbsp;
 <?php
             if($inWin == 0) {
                 if ((array_key_exists('frm_mode', $_GET)) && ($_GET['frm_mode']==1)) {
