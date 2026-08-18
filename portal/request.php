@@ -47,7 +47,7 @@ $gmaps_ok = ($key_str) ? 1 : 0;
         }
 ?>
     <SCRIPT TYPE="application/x-javascript" SRC="../js/jss.js"></SCRIPT>
-    <script type="application/x-javascript" src="../js/osm_map_functions.js"></script>
+    <script type="application/x-javascript" src="../js/osm_map_functions.js<?php if(function_exists('js_ver')) print js_ver('js/osm_map_functions.js');?>"></script>
     <SCRIPT TYPE="application/x-javascript" SRC="../js/misc_function.js"></SCRIPT>
     <SCRIPT TYPE="application/x-javascript" SRC="../js/domready.js"></script>
     <script src="../js/leaflet/leaflet.js"></script>
@@ -59,7 +59,7 @@ $gmaps_ok = ($key_str) ? 1 : 0;
     <script src="../js/osopenspace.js"></script>
     <script src="../js/leaflet-openweathermap.js"></script>
     <script src="../js/esri-leaflet.js"></script>
-    <script src="../js/Control.Geocoder.js"></script>
+    <script src="../js/Control.Geocoder.js<?php if(function_exists('js_ver')) print js_ver('js/Control.Geocoder.js');?>"></script>
     <script type="application/x-javascript" src="./js/usng.js"></script>
     <script type="application/x-javascript" src="./js/osgb.js"></script>
     <script type="application/x-javascript" src="../js/L.Graticule.js"></script>

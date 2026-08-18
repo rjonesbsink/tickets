@@ -102,7 +102,7 @@ $routesUnits = (($locale == 0) || ($locale == 1)) ? 'imperial' : 'metric';
     <script src="./js/osopenspace.js"></script>
     <script src="./js/leaflet-openweathermap.js"></script>
     <script src="./js/esri-leaflet.js"></script>
-    <script src="./js/Control.Geocoder.js"></script>
+    <script src="./js/Control.Geocoder.js<?php if(function_exists('js_ver')) print js_ver('js/Control.Geocoder.js');?>"></script>
     <script src="./js/domready.js" type="application/x-javascript"></script>
     <script src="./js/messaging.js" type="application/x-javascript"></script>
 <?php
@@ -124,7 +124,7 @@ $routesUnits = (($locale == 0) || ($locale == 1)) ? 'imperial' : 'metric';
             }
         }
 ?>
-    <script src="./js/osm_map_functions.js" type="application/x-javascript"></script>
+    <script src="./js/osm_map_functions.js<?php if(function_exists('js_ver')) print js_ver('js/osm_map_functions.js');?>" type="application/x-javascript"></script>
     <script src="./js/usng.js" type="application/x-javascript"></script>
     <script src="./js/osgb.js" type="application/x-javascript"></script>
     <script src="./js/geotools2.js" type="application/x-javascript"></script>

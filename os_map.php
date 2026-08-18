@@ -311,9 +311,9 @@ $_SERVER['HTTP_REFERER'] = $server_name;
 <script src="./js/OSOpenspace.js"></script>
 <script src="./js/leaflet-openweathermap.js"></script>
 <script src="./js/esri-leaflet.js"></script>
-<script src="./js/Control.Geocoder.js"></script>
+<script src="./js/Control.Geocoder.js<?php if(function_exists('js_ver')) print js_ver('js/Control.Geocoder.js');?>"></script>
 <script type="application/x-javascript" src="./js/jss.js"></script>
-<script type="application/x-javascript" src="./js/osm_map_functions.js"></script>
+<script type="application/x-javascript" src="./js/osm_map_functions.js<?php if(function_exists('js_ver')) print js_ver('js/osm_map_functions.js');?>"></script>
 <script type="application/x-javascript" src="./js/L.Graticule.js"></script>
 <script type="application/x-javascript" src="./js/leaflet-providers.js"></script>
 <script type="application/x-javascript" src="./js/usng.js"></script>

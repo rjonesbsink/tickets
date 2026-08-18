@@ -5817,3 +5817,17 @@ function get_mdb_status_select($selectname, $selected=null) {
 
 if(checkColExists('std_msgs', 'name')) {$std_messages = get_standard_messages();}
 ?>
+
+/**
+ *	Cache-busting suffix for a local script.
+ *
+ *	The JS tags carried no version, and IIS sends no Cache-Control for them,
+ *	so browsers held stale copies -- a JS fix could look like it had done
+ *	nothing until a manual hard refresh. The stylesheet already solves this
+ *	with ?version=, though it uses time(), which defeats caching on every
+ *	request. filemtime() busts only when the file actually changes.
+ */
+function js_ver($file) {
+	$p = realpath(__DIR__ . '/../' . ltrim($file, './'));
+	return $p ? ('?v=' . filemtime($p)) : '';
+	}

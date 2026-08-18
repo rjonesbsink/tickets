@@ -68,7 +68,7 @@ $name = ($row_callsign['name']);
     <SCRIPT src="./js/leaflet-openweathermap.js"></SCRIPT>
     <SCRIPT src="./js/esri-leaflet.js"></SCRIPT>
     <SCRIPT src="./js/OSOpenspace.js"></SCRIPT>
-    <SCRIPT src="./js/Control.Geocoder.js"></SCRIPT>
+    <SCRIPT src="./js/Control.Geocoder.js<?php if(function_exists('js_ver')) print js_ver('js/Control.Geocoder.js');?>"></SCRIPT>
 <?php
     if ($_SESSION['internet']) {
         $api_key = get_variable('gmaps_api_key');
@@ -88,7 +88,7 @@ $name = ($row_callsign['name']);
             }
         }
 ?>
-    <SCRIPT type="application/x-javascript" src="./js/osm_map_functions.js"></SCRIPT>
+    <SCRIPT type="application/x-javascript" src="./js/osm_map_functions.js<?php if(function_exists('js_ver')) print js_ver('js/osm_map_functions.js');?>"></SCRIPT>
     <SCRIPT type="application/x-javascript" src="./js/L.Graticule.js"></SCRIPT>
     <SCRIPT SRC="./js/jscolor/jscolor.js"  type="application/x-javascript"></SCRIPT>
     <script type="application/x-javascript" src="./js/leaflet-providers.js"></script>

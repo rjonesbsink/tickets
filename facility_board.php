@@ -72,7 +72,7 @@ function get_user_name($the_id) {
 <script type="application/x-javascript" src="./js/osopenspace.js"></script>
 <script type="application/x-javascript" src="./js/leaflet-openweathermap.js"></script>
 <script type="application/x-javascript" src="./js/esri-leaflet.js"></script>
-<script type="application/x-javascript" src="./js/Control.Geocoder.js"></script>
+<script type="application/x-javascript" src="./js/Control.Geocoder.js<?php if(function_exists('js_ver')) print js_ver('js/Control.Geocoder.js');?>"></script>
 <?php
     if ($_SESSION['internet']) {
         $api_key = get_variable('gmaps_api_key');
@@ -97,7 +97,7 @@ function get_user_name($the_id) {
 <script type="application/x-javascript" src="./js/usng.js"></script>
 <script type="application/x-javascript" src="./js/osgb.js"></script>
 <script type="application/x-javascript" src="./js/geotools2.js"></script>
-<script type="application/x-javascript" src="./js/osm_map_functions.js"></script>
+<script type="application/x-javascript" src="./js/osm_map_functions.js<?php if(function_exists('js_ver')) print js_ver('js/osm_map_functions.js');?>"></script>
 
 <?php
 require_once './incs/all_forms_js_variables.inc.php';

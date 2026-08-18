@@ -75,7 +75,7 @@ $mapmode = $_GET['mapmode'] ?? $_POST['mapmode'] ?? null;
     <SCRIPT src="./js/leaflet-openweathermap.js"></SCRIPT>
     <SCRIPT src="./js/esri-leaflet.js"></SCRIPT>
     <SCRIPT src="./js/OSOpenspace.js"></SCRIPT>
-    <script src="./js/Control.Geocoder.js"></script>
+    <script src="./js/Control.Geocoder.js<?php if(function_exists('js_ver')) print js_ver('js/Control.Geocoder.js');?>"></script>
     <script type="application/x-javascript" src="./js/usng.js"></script>
     <script type="application/x-javascript" src="./js/osgb.js"></script>
 <?php
@@ -97,7 +97,7 @@ $mapmode = $_GET['mapmode'] ?? $_POST['mapmode'] ?? null;
             }
         }
 ?>
-    <SCRIPT type="application/x-javascript" src="./js/osm_map_functions.js"></SCRIPT>
+    <SCRIPT type="application/x-javascript" src="./js/osm_map_functions.js<?php if(function_exists('js_ver')) print js_ver('js/osm_map_functions.js');?>"></SCRIPT>
     <SCRIPT type="application/x-javascript" src="./js/L.Graticule.js"></SCRIPT>
     <SCRIPT SRC="./js/jscolor/jscolor.js"  type="application/x-javascript"></SCRIPT>
     <script type="application/x-javascript" src="./js/leaflet-providers.js"></script>

@@ -249,6 +249,17 @@ var internet = <?php print $showmaps;?>;
 var gmaps = internet;
 var good_internet = <?php print $good_internet;?>;
 var geo_provider = <?php print get_variable('geocoding_provider');?>;
+//	Nominatim is reached through geocode_proxy.php so the request carries an
+//	identifying User-Agent (OSM usage policy); a browser JSONP call cannot set
+//	one. Absolute path because pages live at several depths (rm/forms, tables).
+var GeocodeProxyUrl = "<?php
+	$__gp_root = realpath($_SERVER['DOCUMENT_ROOT'] ?? '');
+	$__gp_app  = realpath(__DIR__ . '/..');
+	$__gp_base = ($__gp_root && $__gp_app && strpos($__gp_app, $__gp_root) === 0)
+		? str_replace(DIRECTORY_SEPARATOR, '/', substr($__gp_app, strlen($__gp_root)))
+		: '';
+	print rtrim($__gp_base, '/') . '/geocode_proxy.php';
+?>";
 var BingKey = "<?php print get_variable('bing_api_key');?>";
 var GoogleKey = "<?php print get_variable('gmaps_api_key');?>";
 var openspace_api = "<?php print get_variable('openspace_api');?>";

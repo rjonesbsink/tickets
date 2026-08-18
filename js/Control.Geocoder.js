@@ -337,13 +337,28 @@
 			L.Util.setOptions(this, options);
 		},
 
+		//	Route through the local proxy when the app has published one, so the
+		//	request reaches Nominatim with an identifying User-Agent (OSM usage
+		//	policy). A JSONP <script> load cannot set that header itself. Falls
+		//	back to calling Nominatim directly if the proxy is not available.
+		_endpoint: function(ep) {
+			if (typeof window !== 'undefined' && window.GeocodeProxyUrl) {
+				return {
+					url: window.GeocodeProxyUrl,
+					extra: {ep: ep, session: (window.sess_id || '')}
+				};
+			}
+			return {url: this.options.serviceUrl + ep, extra: {}};
+		},
+
 		geocode: function(query, cb, context) {
-			L.Control.Geocoder.jsonp(this.options.serviceUrl + 'search', L.extend({
+			var _t = this._endpoint('search');
+			L.Control.Geocoder.jsonp(_t.url, L.extend({
 				q: query,
 				limit: 5,
 				format: 'json',
 				addressdetails: 1
-			}, this.options.geocodingQueryParams),
+			}, _t.extra, this.options.geocodingQueryParams),
 			function(data) {
 				var results = [];
 				for (var i = data.length - 1; i >= 0; i--) {
@@ -365,13 +380,14 @@
 		},
 
 		reverse: function(location, scale, cb, context) {
-			L.Control.Geocoder.jsonp(this.options.serviceUrl + 'reverse', L.extend({
+			var _t = this._endpoint('reverse');
+			L.Control.Geocoder.jsonp(_t.url, L.extend({
 				lat: location.lat,
 				lon: location.lng,
 				zoom: Math.round(Math.log(scale / 256) / Math.log(2)),
 				addressdetails: 1,
 				format: 'json'
-			}, this.options.reverseQueryParams), function(data) {
+			}, _t.extra, this.options.reverseQueryParams), function(data) {
 				var result = [],
 				    loc;
 

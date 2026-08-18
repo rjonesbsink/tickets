@@ -102,7 +102,7 @@ function get_user_details($rosterID) {    //    9/6/13
     <META HTTP-EQUIV="Script-date" CONTENT="<?php print date("n/j/y G:i", filemtime(basename(__FILE__)));?>" />
     <LINK REL=StyleSheet HREF="stylesheet.php?version=<?php print time();?>" TYPE="text/css">            <!-- 3/15/11 -->
     <SCRIPT  SRC='./js/misc_function.js' type='application/x-javascript'></SCRIPT>  <!-- 4/14/10 -->
-    <script type="application/x-javascript" src="./js/osm_map_functions.js"></script>
+    <script type="application/x-javascript" src="./js/osm_map_functions.js<?php if(function_exists('js_ver')) print js_ver('js/osm_map_functions.js');?>"></script>
 <?php
     require_once './incs/all_forms_js_variables.inc.php';
 ?>
