@@ -844,9 +844,12 @@ $theAction = ($inWin) ? "routes_nm.php?frm_mode=1" : "routes_nm.php";
 ?>
             <IMG SRC="markers/up.png" BORDER=0  onclick = "location.href = '#page_top';" STYLE = 'position: fixed; bottom: 10px; left: 10px;'/><br />
         </DIV>
-        <?php //	Match #rightcol's offset so the buttons line up with the ticket/log
-        //	heading beside them rather than floating above it. ?>
-        <DIV ID="middle_col" style='position: relative; left: 40px; width: 110px; float: left; top: <?php print ($inWin == 1) ? "70px" : "10px"; ?>;'>&nbsp;
+        <?php //	Drops the Dispatch/Cancel pair level with the Log: bar in #rightcol.
+        //	Measured against a rendered popup: the pair centred ~112px above it.
+        //	Fixed offset, so it tracks the Log: bar only while the incident block
+        //	above it keeps its usual height -- a long synopsis will push the bar
+        //	down and the buttons will sit high again. ?>
+        <DIV ID="middle_col" style='position: relative; left: 40px; width: 110px; float: left; top: <?php print ($inWin == 1) ? "182px" : "10px"; ?>;'>&nbsp;
 <?php
             if($inWin == 0) {
                 if ((array_key_exists('frm_mode', $_GET)) && ($_GET['frm_mode']==1)) {
