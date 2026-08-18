@@ -792,11 +792,8 @@ $theAction = ($inWin) ? "routes_nm.php?frm_mode=1" : "routes_nm.php";
 <?php
         if($inWin == 1) {
 ?>
-            <DIV id='button_bar' class='but_container'>
-                <SPAN ID='can_but' class='plain text' style='float: none; width: 100px; display: inline-block;' onMouseover='do_hover(this.id);' onMouseout='do_plain(this.id);' onClick='window.close();'><SPAN STYLE='float: left;'><?php print get_text("Cancel");?></SPAN><IMG STYLE='float: right;' SRC='./images/cancel_small.png' BORDER=0></SPAN>
-            </DIV>
 
-            <DIV id = "leftcol" style='position: relative; left: 30px; top: 70px; float: left;'>
+            <DIV id = "leftcol" style='position: relative; left: 30px; top: 10px; float: left;'>
                 <IMG SRC="markers/down.png" BORDER=0 onclick = "location.href = '#page_bottom';" STYLE = 'position: fixed; top: 10px; left: 10px;' />
 <?php
             } else {
@@ -864,6 +861,12 @@ $theAction = ($inWin) ? "routes_nm.php?frm_mode=1" : "routes_nm.php";
                 //	reached via ck_frames(), which frm_mode=1 deliberately skips.
                 if ($nr_units>0) {
                     print "<SPAN id='disp_but' CLASS='plain_centerbuttons text' style='float: none; width: 80px; display: block;' onMouseover='do_hover_centerbuttons(this.id);' onMouseout='do_plain_centerbuttons(this.id);' onClick='" . $thefunc . "'>" . get_text('Dispatch') . "<BR /><IMG id='can_img' SRC='./images/dispatch.png' /></SPAN>";
+                    }
+                //	Cancel sits below Dispatch in the popup, styled to match it. It
+                //	closes the window rather than submitting can_Form, which is what
+                //	the old floating bar's copy did.
+                if($inWin == 1) {
+                    print "<SPAN id='can_but' CLASS='plain_centerbuttons text' style='float: none; width: 80px; display: block;' onMouseover='do_hover_centerbuttons(this.id);' onMouseout='do_plain_centerbuttons(this.id);' onClick='window.close();'>" . get_text('Cancel') . "<BR /><IMG id='can_img' SRC='./images/cancel.png' /></SPAN>";
                     }
 ?>
         </DIV>
