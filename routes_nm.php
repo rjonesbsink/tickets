@@ -5,6 +5,25 @@ require_once './incs/functions.inc.php';
 require_once($_SESSION['fmp']);
 
 
+//	Resolve the ticket id once.
+//
+//	The dispatch form posts to routes_nm.php?frm_mode=1 -- see $theAction --
+//	so ticket_id is NOT in the query string on that round trip; it comes back
+//	as the POSTed frm_ticket_id. Every read below used $_GET['ticket_id']
+//	directly, so after a dispatch the lookup ran with 0, found no row, and
+//	do_ticket_wm() then warned its way through an empty array.
+$the_ticket_id = 0;
+if (array_key_exists('ticket_id', $_GET) && intval($_GET['ticket_id']) > 0) {
+	$the_ticket_id = intval($_GET['ticket_id']);
+	}
+elseif (array_key_exists('frm_ticket_id', $_POST) && intval($_POST['frm_ticket_id']) > 0) {
+	$the_ticket_id = intval($_POST['frm_ticket_id']);
+	}
+elseif (array_key_exists('active_ticket', $_SESSION)) {
+	$the_ticket_id = intval($_SESSION['active_ticket']);
+	}
+if ($the_ticket_id > 0) {$_SESSION['active_ticket'] = $the_ticket_id;}
+
 $sidebar_width = 450;        // pixels
 //$from_left = $sidebar_width + get_variable('map_width') + 72;
 //$from_left =  get_left_margin ($sidebar_width);
@@ -673,7 +692,7 @@ function doReset() {
         LEFT JOIN `{$GLOBALS['mysql_prefix']}facilities` `rf` ON (`rf`.`id` = `{$GLOBALS['mysql_prefix']}ticket`.`rec_facility`)
         WHERE `{$GLOBALS['mysql_prefix']}ticket`.`id`=? LIMIT 1";            // 7/24/09 10/16/08 Incident location 10/06/09 Multi point routing
 
-    $result = db_query($query, [sanitize_int($_GET['ticket_id'])]);
+    $result = db_query($query, [$the_ticket_id]);
     $row_ticket = $result ? stripslashes_deep($result->fetch_array()) : null;
     if (!is_array($row_ticket)) { $row_ticket = array(); }
     $facility = array_key_exists('facility', $row_ticket) ? $row_ticket['facility'] : 0;
@@ -798,7 +817,7 @@ $capabilities = (array_key_exists('capabilities', $_GET))? stripslashes(trim(str
 $disabled = ($capabilities=="")? "disabled" : "" ;    // 11/18/10
 
 function get_addr(){                // returns incident address
-    $ticket_id = (array_key_exists('ticket_id', $_GET) && intval($_GET['ticket_id']) > 0) ? intval($_GET['ticket_id']) : 0;
+    $ticket_id = $the_ticket_id;
     if ($ticket_id <= 0) { return ''; }
     $query = "SELECT * FROM `{$GLOBALS['mysql_prefix']}ticket` WHERE `id`= ? LIMIT 1";
     $result = db_query($query, [$ticket_id]);
@@ -861,7 +880,7 @@ $theAction = ($inWin) ? "routes_nm.php?frm_mode=1" : "routes_nm.php";
                                 </TD>
                             </TR>
                         </TABLE>
-                        <INPUT TYPE='hidden' NAME='ticket_id'     VALUE='<?php print htmlspecialchars($_GET['ticket_id'], ENT_QUOTES, 'UTF-8'); ?>' />
+                        <INPUT TYPE='hidden' NAME='ticket_id'     VALUE='<?php print $the_ticket_id; ?>' />
                         <INPUT TYPE='hidden' NAME='unit_id'     VALUE='<?php print $unit_id; ?>' />
                         </FORM>
 
@@ -921,7 +940,7 @@ $theAction = ($inWin) ? "routes_nm.php?frm_mode=1" : "routes_nm.php";
         </DIV>
     </DIV>
     <FORM NAME='can_Form' ACTION="main.php">
-    <INPUT TYPE='hidden' NAME = 'id' VALUE = "<?php print htmlspecialchars($_GET['ticket_id'], ENT_QUOTES, 'UTF-8');?>"/>
+    <INPUT TYPE='hidden' NAME = 'id' VALUE = "<?php print $the_ticket_id;?>"/>
     </FORM>
 
 <?php
@@ -929,7 +948,7 @@ $theAction = ($inWin) ? "routes_nm.php?frm_mode=1" : "routes_nm.php";
 ?>
     <FORM NAME='routes_Form' METHOD='post' ACTION="<?php print $theAction;?>">
     <INPUT TYPE='hidden' NAME='func'             VALUE='do_db' />
-    <INPUT TYPE='hidden' NAME='frm_ticket_id'     VALUE='<?php print htmlspecialchars($_GET['ticket_id'], ENT_QUOTES, 'UTF-8'); ?>' />
+    <INPUT TYPE='hidden' NAME='frm_ticket_id'     VALUE='<?php print $the_ticket_id; ?>' />
     <INPUT TYPE='hidden' NAME='frm_by_id'         VALUE= "<?php print $_SESSION['user_id'];?>" />
     <INPUT TYPE='hidden' NAME='frm_id_str'         VALUE= "" />
     <INPUT TYPE='hidden' NAME='frm_name_str'     VALUE= "" />
@@ -940,7 +959,7 @@ $theAction = ($inWin) ? "routes_nm.php?frm_mode=1" : "routes_nm.php";
     <INPUT TYPE='hidden' NAME='frm_allow_dirs'     VALUE = <?php print $_SESSION['allow_dirs']; ?> />    <!-- 11/21/09 -->
     </FORM>
     <FORM NAME='reLoad_Form' METHOD = 'get' ACTION="<?php print basename( __FILE__); ?>">
-    <INPUT TYPE='hidden' NAME='ticket_id'     VALUE='<?php print htmlspecialchars($_GET['ticket_id'], ENT_QUOTES, 'UTF-8'); ?>' />    <!-- 10/25/08 -->
+    <INPUT TYPE='hidden' NAME='ticket_id'     VALUE='<?php print $the_ticket_id; ?>' />    <!-- 10/25/08 -->
     </FORM>
 <?php
     $user_level = is_super() ? 9999 : $_SESSION['user_id'];
@@ -950,7 +969,7 @@ $theAction = ($inWin) ? "routes_nm.php?frm_mode=1" : "routes_nm.php";
     $al_groups = $_SESSION['user_groups'];
 ?>
     <FORM NAME='reLoad_Form' METHOD = 'get' ACTION="<?php print basename( __FILE__); ?>">
-    <INPUT TYPE='hidden' NAME='ticket_id'     VALUE='<?php print htmlspecialchars($_GET['ticket_id'], ENT_QUOTES, 'UTF-8'); ?>' />    <!-- 10/25/08 -->
+    <INPUT TYPE='hidden' NAME='ticket_id'     VALUE='<?php print $the_ticket_id; ?>' />    <!-- 10/25/08 -->
     </FORM>
 
     </BODY>
@@ -963,7 +982,7 @@ $theAction = ($inWin) ? "routes_nm.php?frm_mode=1" : "routes_nm.php";
     function do_notify() {
         var theAddresses = '<?php print implode("|", array_unique($addrs));?>';        // drop dupes
         var theText= "ATTENTION - New Ticket: ";
-        var theId = '<?php print intval($_GET['ticket_id']);?>';
+        var theId = '<?php print $the_ticket_id;?>';
 
 //        var params = "frm_to="+ escape(theAddresses) + "&frm_text=" + escape(theText) + "&frm_ticket_id=" + escape(theId);        // ($to_str, $text, $ticket_id)   10/15/08
         var params = "frm_to="+ theAddresses + "&frm_text=" + theText + "&frm_ticket_id=" + theId ;        // ($to_str, $text, $ticket_id)   10/15/08
@@ -1054,7 +1073,7 @@ function do_list($unit_id ="", $capabilities ="", $searchtype ="") {
 //    print __LINE__;
 //    dump($query);
 
-    $result = db_query($query, [sanitize_int($_GET['ticket_id'])]);
+    $result = db_query($query, [$the_ticket_id]);
     $row_ticket = $result ? stripslashes_deep($result->fetch_array()) : null;
     if (!is_array($row_ticket)) { $row_ticket = array(); }
     $facility = array_key_exists('facility', $row_ticket) ? $row_ticket['facility'] : 0;
@@ -1228,7 +1247,7 @@ function do_list($unit_id ="", $capabilities ="", $searchtype ="") {
                 $query = "SELECT * FROM `{$GLOBALS['mysql_prefix']}assigns` WHERE  `ticket_id` = ?
                      AND (`responder_id`=?)
                      AND ((`clear` IS NULL) OR (DATE_FORMAT(`clear`,'%y') = '00')) LIMIT 1;";    // 6/25/10
-                $result = db_query($query, [sanitize_int($_GET['ticket_id']), sanitize_int($in_row['unit_id'])]);
+                $result = db_query($query, [$the_ticket_id, sanitize_int($in_row['unit_id'])]);
                 $num_rows_check = $result->num_rows;
                 if($num_rows_check==1)             {return " CHECKED DISABLED ";}
 
@@ -1249,7 +1268,7 @@ function do_list($unit_id ="", $capabilities ="", $searchtype ="") {
         $eols = array ("\r\n", "\n", "\r");        // all flavors of eol
                                                 // build js array of responders to this ticket - possibly none
         $query = "SELECT `ticket_id`, `responder_id` FROM `{$GLOBALS['mysql_prefix']}assigns` WHERE `ticket_id` = ?";
-        $result = db_query($query, [sanitize_int($_GET['ticket_id'])]);
+        $result = db_query($query, [$the_ticket_id]);
 
         while ($assigns_row = stripslashes_deep($result->fetch_array())) {
             print "\t\tunit_assigns[' '+ " . $assigns_row['responder_id']. "]= true;\n";    // note string forced
@@ -1257,7 +1276,7 @@ function do_list($unit_id ="", $capabilities ="", $searchtype ="") {
         print "\n";
 
         $query = "SELECT * FROM `{$GLOBALS['mysql_prefix']}ticket` WHERE `id`=? LIMIT 1;";    // 4/5/10
-        $result_pos = db_query($query, [sanitize_int($_GET['ticket_id'])]);
+        $result_pos = db_query($query, [$the_ticket_id]);
         if($result_pos->num_rows==1) {
             $row_position = $result_pos ? stripslashes_deep($result_pos->fetch_array()) : null;
             $latitude = $row_position['lat'];
