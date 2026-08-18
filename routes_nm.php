@@ -865,12 +865,6 @@ $theAction = ($inWin) ? "routes_nm.php?frm_mode=1" : "routes_nm.php";
                 if ($nr_units>0) {
                     print "<SPAN id='disp_but' CLASS='plain_centerbuttons text' style='float: none; width: 80px; display: block;' onMouseover='do_hover_centerbuttons(this.id);' onMouseout='do_plain_centerbuttons(this.id);' onClick='" . $thefunc . "'>" . get_text('Dispatch') . "<BR /><IMG id='can_img' SRC='./images/dispatch.png' /></SPAN>";
                     }
-                if($inWin == 0) {
-?>
-                </SPAN>
-
-<?php
-                }
 ?>
         </DIV>
 <?php
