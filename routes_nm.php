@@ -794,14 +794,6 @@ $theAction = ($inWin) ? "routes_nm.php?frm_mode=1" : "routes_nm.php";
 ?>
             <DIV id='button_bar' class='but_container'>
                 <SPAN ID='can_but' class='plain text' style='float: none; width: 100px; display: inline-block;' onMouseover='do_hover(this.id);' onMouseout='do_plain(this.id);' onClick='window.close();'><SPAN STYLE='float: left;'><?php print get_text("Cancel");?></SPAN><IMG STYLE='float: right;' SRC='./images/cancel_small.png' BORDER=0></SPAN>
-<?php
-                if ($nr_units>0) {
-?>
-                    <?php //	Visible from the outset in this branch: ck_frames() is deliberately not called when frm_mode=1 (line 768), and it is the only caller of show_butts(), which is what would otherwise reveal this button. ?>
-                    <SPAN ID='disp_but' class='plain_centerbuttons text' style='float: none; width: 100px; display: inline-block;' onMouseover='do_hover_centerbuttons(this.id);' onMouseout='do_plain_centerbuttons(this.id);' onClick="<?php print $thefunc;?>;"><SPAN STYLE='float: left;'><?php print get_text("Dispatch");?></SPAN><IMG STYLE='float: right;' SRC='./images/dispatch_small.png' BORDER=0></SPAN>
-<?php
-                    }
-?>
             </DIV>
 
             <DIV id = "leftcol" style='position: relative; left: 30px; top: 70px; float: left;'>
@@ -864,9 +856,16 @@ $theAction = ($inWin) ? "routes_nm.php?frm_mode=1" : "routes_nm.php";
                     print "<SPAN id='can_but' CLASS='plain_centerbuttons text' style='float: none; width: 80px; display: block;' onMouseover='do_hover_centerbuttons(this.id);' onMouseout='do_plain_centerbuttons(this.id);' onClick='document.can_Form.submit();'>" . get_text('Cancel') . "<BR /><IMG id='can_img' SRC='./images/cancel.png' /></SPAN>";
 
                     }
+                    }
+                //	Dispatch lives in this column for BOTH layouts. In the frm_mode=1
+                //	popup it used to sit in the fixed .but_container bar at the top of
+                //	the window, which is not where an operator looks for it -- and that
+                //	bar's copy was never revealed anyway, since show_butts() is only
+                //	reached via ck_frames(), which frm_mode=1 deliberately skips.
                 if ($nr_units>0) {
                     print "<SPAN id='disp_but' CLASS='plain_centerbuttons text' style='float: none; width: 80px; display: block;' onMouseover='do_hover_centerbuttons(this.id);' onMouseout='do_plain_centerbuttons(this.id);' onClick='" . $thefunc . "'>" . get_text('Dispatch') . "<BR /><IMG id='can_img' SRC='./images/dispatch.png' /></SPAN>";
                     }
+                if($inWin == 0) {
 ?>
                 </SPAN>
 
