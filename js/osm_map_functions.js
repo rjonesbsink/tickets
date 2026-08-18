@@ -7194,25 +7194,75 @@ function do_osmap(lat, lng, id, scope, description, type) {					// added 7/9/09
 		}
 	}				// end function do_osmap()
 
+//	CloudMade withdrew its public routing API years ago, so both the route
+//	request and the turn-arrow images this used to draw pointed at a dead host
+//	(over plain http, on pages that may be served over https). Routing now goes
+//	to OSRM, which is the service the bundled leaflet-routing-machine already
+//	targets.
+//
+//	Two differences worth knowing: OSRM orders coordinates lon,lat -- the
+//	reverse of the lat,lng used everywhere else here -- and it has no JSONP, so
+//	this is a CORS request rather than addScript().
+
+function _osrmPoint(s) {
+	//	Callers pass "lat,lng" (from a ticket) or "lat lng" (from a facility).
+	var parts = String(s).replace(/,/g, ' ').split(/\s+/);
+	var out = [];
+	for (var i = 0; i < parts.length; i++) {
+		if (parts[i] !== '') {out.push(parseFloat(parts[i]));}
+		}
+	if (out.length < 2 || isNaN(out[0]) || isNaN(out[1])) {return null;}
+	return {lat: out[0], lng: out[1]};
+	}
+
+function _osrmDistance(m) {
+	if (typeof m !== 'number' || !isFinite(m) || m <= 0) {return '';}
+	return (m >= 1000) ? ((m / 1000).toFixed(1) + ' km') : (Math.round(m) + ' m');
+	}
+
+function _osrmStepText(step) {
+	var man = step.maneuver || {};
+	var type = man.type || '';
+	var mod = man.modifier ? (' ' + man.modifier) : '';
+	var road = step.name ? (' onto ' + step.name) : '';
+	if (type == 'depart') {return 'Head' + mod + (step.name ? (' on ' + step.name) : '');}
+	if (type == 'arrive') {return 'Arrive at destination';}
+	if (type == 'roundabout' || type == 'rotary') {return 'Take the roundabout' + road;}
+	if (type == 'new name' || type == 'continue') {return 'Continue' + road;}
+	if (type == '') {return step.name || 'Continue';}
+	return type.charAt(0).toUpperCase() + type.slice(1) + mod + road;
+	}
+
 window.getRoute = function (response) {
-	var point, points = [];
-	var theText = "";
-	for (var i=0; i<response.route_geometry.length; i++) {
-		point = new L.LatLng(response.route_geometry[i][0] , response.route_geometry[i][1]);
-		points.push(point);
+	if (!response || response.code != 'Ok' || !response.routes || !response.routes.length) {
+		$('directions').innerHTML = 'No route found.';
+		return;
 		}
-	for (var x=0; x<response.route_instructions.length; x++) {
-		if((x != 0) && (x != response.route_instructions.length -1)) {
-			theText += "<IMG SRC='http://tile.cloudmade.com/wml/latest/images/routing/arrows/" + response.route_instructions[x][7] + ".png'></IMG>";
+	var r = response.routes[0];
+	var coords = (r.geometry && r.geometry.coordinates) ? r.geometry.coordinates : [];
+	var points = [];
+	for (var i = 0; i < coords.length; i++) {
+		//	geojson is [lon, lat]; Leaflet wants lat, lng.
+		points.push(new L.LatLng(coords[i][1], coords[i][0]));
+		}
+
+	var theText = '';
+	var legs = r.legs || [];
+	for (var l = 0; l < legs.length; l++) {
+		var steps = legs[l].steps || [];
+		for (var x = 0; x < steps.length; x++) {
+			theText += _osrmStepText(steps[x]) + ' ';
+			theText += _osrmDistance(steps[x].distance) + '<BR />';
 			}
-		theText += response.route_instructions[x][0] + " ";
-		theText += response.route_instructions[x][4] + "<BR />";
 		}
-	route= new L.Polyline(points, {
+	if (theText === '') {theText = 'Route found, but no turn list was returned.';}
+
+	if (typeof route !== 'undefined' && route && map.hasLayer(route)) {map.removeLayer(route);}
+	route = new L.Polyline(points, {
 		weight: 3,
 		opacity: 0.5,
 		smoothFactor: 1
-	}).addTo(map);
+		}).addTo(map);
 	route.bringToFront();
 	$('directions').innerHTML = theText;
 	}
@@ -7222,17 +7272,49 @@ function setDirections(toAddress, recfacAddress) {
 	$('ticket_detail').style.display = 'none';
 	$('directions_wrapper').style.display = 'block';
 	$('directions').innerHTML = "Getting Route.....";
-	fromAddress = the_lat + " " + the_lng;
-	fromMarker = new L.Marker(new L.latLng([12.999070,77.568679])).addTo(map);
-	toMarker=new L.Marker(new L.latLng([13.006610,77.578130])).addTo(map);
-	if(recfacAddress != "") {
-		transit = "," + [toAddress] + ",";
-		toAddress = recfacAddress;
-		} else {
-		transit = ",";
+
+	var from = _osrmPoint(the_lat + ' ' + the_lng);
+	var via  = _osrmPoint(toAddress);
+	var dest = (recfacAddress != '') ? _osrmPoint(recfacAddress) : null;
+
+	if (!from || !via) {
+		$('directions').innerHTML = 'Cannot plot a route: missing coordinates.';
+		return;
 		}
-        console.log('http://routes.cloudmade.com/' + theAPI + '/api/0.3/' + the_lat + ',' + the_lng + transit + toAddress + '/car.js?callback=getRoute');
-        addScript('http://routes.cloudmade.com/' + theAPI + '/api/0.3/' + the_lat + ',' + the_lng + transit + toAddress + '/car.js?callback=getRoute');
+
+	//	Original order: current position -> incident -> receiving facility.
+	var stops = [from, via];
+	if (dest) {stops.push(dest);}
+
+	if (typeof fromMarker !== 'undefined' && fromMarker && map.hasLayer(fromMarker)) {map.removeLayer(fromMarker);}
+	if (typeof toMarker !== 'undefined' && toMarker && map.hasLayer(toMarker)) {map.removeLayer(toMarker);}
+	fromMarker = new L.Marker(new L.LatLng(from.lat, from.lng)).addTo(map);
+	toMarker = new L.Marker(new L.LatLng(stops[stops.length - 1].lat, stops[stops.length - 1].lng)).addTo(map);
+
+	var coordList = [];
+	for (var i = 0; i < stops.length; i++) {
+		coordList.push(stops[i].lng + ',' + stops[i].lat);
+		}
+	var url = 'https://router.project-osrm.org/route/v1/driving/' + coordList.join(';') +
+	          '?overview=full&geometries=geojson&steps=true';
+
+	var xhr = new XMLHttpRequest();
+	xhr.open('GET', url, true);
+	xhr.onreadystatechange = function () {
+		if (xhr.readyState != 4) {return;}
+		if (xhr.status != 200) {
+			$('directions').innerHTML = 'Route service unavailable (HTTP ' + xhr.status + ').';
+			return;
+			}
+		var data = null;
+		try {data = JSON.parse(xhr.responseText);}
+		catch (e) {
+			$('directions').innerHTML = 'Route service returned an unreadable response.';
+			return;
+			}
+		window.getRoute(data);
+		};
+	xhr.send(null);
 	}
 
 function sidebar_buttonactions(id) {
