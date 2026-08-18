@@ -38,6 +38,20 @@
 	if (!L.multiPolygon && L.MultiPolygon) {
 		L.multiPolygon = function (latlngs, options) {return new L.MultiPolygon(latlngs, options);};
 		}
+	//	L.Polyline#spliceLatLngs was dropped in 1.x in favour of getLatLngs()/
+	//	setLatLngs(). This restores the 0.7 signature on top of those, so the
+	//	behaviour is identical rather than approximated.
+	//
+	//	Needed by: js/leaflet/leaflet-routing-machine.js:2964, reached only when
+	//	a user drags a new waypoint onto a route line.
+	if (L.Polyline && !L.Polyline.prototype.spliceLatLngs) {
+		L.Polyline.prototype.spliceLatLngs = function () {
+			var latlngs = this.getLatLngs();
+			var removed = Array.prototype.splice.apply(latlngs, arguments);
+			this.setLatLngs(latlngs);
+			return removed;
+			};
+		}
 	if (!L.multiPolyline && L.MultiPolyline) {
 		L.multiPolyline = function (latlngs, options) {return new L.MultiPolyline(latlngs, options);};
 		}
