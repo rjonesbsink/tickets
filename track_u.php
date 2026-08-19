@@ -56,18 +56,18 @@ $name = ($row_callsign['name']);
     <![endif]-->
     <link rel="stylesheet" href="./js/Control.Geocoder.css" />
     <link rel="stylesheet" href="./js/leaflet-openweathermap.css" />
-    <SCRIPT TYPE="application/x-javascript" SRC="./js/misc_function.js"></SCRIPT>
-    <SCRIPT TYPE="application/x-javascript" SRC="./js/domready.js"></SCRIPT>
-    <SCRIPT src="./js/usng.js"></SCRIPT>
-    <SCRIPT src="./js/proj4js.js"></SCRIPT>
-    <SCRIPT src="./js/proj4-compressed.js"></SCRIPT>
-    <SCRIPT src="./js/leaflet1/leaflet.js"></SCRIPT>
-    <SCRIPT src="./js/leaflet1/leaflet-compat.js"></SCRIPT>
-    <SCRIPT src="./js/proj4leaflet.js"></SCRIPT>
-    <SCRIPT src="./js/leaflet/KML.js"></SCRIPT>
-    <script src="./js/leaflet/gpx.js"></script>
-    <SCRIPT src="./js/leaflet-openweathermap.js"></SCRIPT>
-    <SCRIPT src="./js/OSOpenspace.js"></SCRIPT>
+    <SCRIPT TYPE="application/x-javascript" SRC="./js/misc_function.js<?php if(function_exists('js_ver')) print js_ver('js/misc_function.js');?>"></SCRIPT>
+    <SCRIPT TYPE="application/x-javascript" SRC="./js/domready.js<?php if(function_exists('js_ver')) print js_ver('js/domready.js');?>"></SCRIPT>
+    <SCRIPT src="./js/usng.js<?php if(function_exists('js_ver')) print js_ver('js/usng.js');?>"></SCRIPT>
+    <SCRIPT src="./js/proj4js.js<?php if(function_exists('js_ver')) print js_ver('js/proj4js.js');?>"></SCRIPT>
+    <SCRIPT src="./js/proj4-compressed.js<?php if(function_exists('js_ver')) print js_ver('js/proj4-compressed.js');?>"></SCRIPT>
+    <SCRIPT src="./js/leaflet1/leaflet.js<?php if(function_exists('js_ver')) print js_ver('js/leaflet1/leaflet.js');?>"></SCRIPT>
+    <SCRIPT src="./js/leaflet1/leaflet-compat.js<?php if(function_exists('js_ver')) print js_ver('js/leaflet1/leaflet-compat.js');?>"></SCRIPT>
+    <SCRIPT src="./js/proj4leaflet.js<?php if(function_exists('js_ver')) print js_ver('js/proj4leaflet.js');?>"></SCRIPT>
+    <SCRIPT src="./js/leaflet/KML.js<?php if(function_exists('js_ver')) print js_ver('js/leaflet/KML.js');?>"></SCRIPT>
+    <script src="./js/leaflet/gpx.js<?php if(function_exists('js_ver')) print js_ver('js/leaflet/gpx.js');?>"></script>
+    <SCRIPT src="./js/leaflet-openweathermap.js<?php if(function_exists('js_ver')) print js_ver('js/leaflet-openweathermap.js');?>"></SCRIPT>
+    <SCRIPT src="./js/OSOpenspace.js<?php if(function_exists('js_ver')) print js_ver('js/OSOpenspace.js');?>"></SCRIPT>
     <SCRIPT src="./js/Control.Geocoder.js<?php if(function_exists('js_ver')) print js_ver('js/Control.Geocoder.js');?>"></SCRIPT>
 <?php
     if ($_SESSION['internet']) {
@@ -77,21 +77,21 @@ $name = ($row_callsign['name']);
             if($https) {
 ?>
                 <script src="https://maps.google.com/maps/api/js?<?php print $key_str;?>"></script>
-                <script src="./js/Google.js"></script>
+                <script src="./js/Google.js<?php if(function_exists('js_ver')) print js_ver('js/Google.js');?>"></script>
 <?php
                 } else {
 ?>
                 <script src="http://maps.google.com/maps/api/js?<?php print $key_str;?>"></script>
-                <script src="./js/Google.js"></script>
+                <script src="./js/Google.js<?php if(function_exists('js_ver')) print js_ver('js/Google.js');?>"></script>
 <?php
                 }
             }
         }
 ?>
     <SCRIPT type="application/x-javascript" src="./js/osm_map_functions.js<?php if(function_exists('js_ver')) print js_ver('js/osm_map_functions.js');?>"></SCRIPT>
-    <SCRIPT type="application/x-javascript" src="./js/L.Graticule.js"></SCRIPT>
-    <SCRIPT SRC="./js/jscolor/jscolor.js"  type="application/x-javascript"></SCRIPT>
-    <script type="application/x-javascript" src="./js/leaflet-providers.js"></script>
+    <SCRIPT type="application/x-javascript" src="./js/L.Graticule.js<?php if(function_exists('js_ver')) print js_ver('js/L.Graticule.js');?>"></SCRIPT>
+    <SCRIPT SRC="./js/jscolor/jscolor.js<?php if(function_exists('js_ver')) print js_ver('js/jscolor/jscolor.js');?>"  type="application/x-javascript"></SCRIPT>
+    <script type="application/x-javascript" src="./js/leaflet-providers.js<?php if(function_exists('js_ver')) print js_ver('js/leaflet-providers.js');?>"></script>
 <SCRIPT>
 window.onresize=function(){set_size()};
 window.onload=function(){set_size()};

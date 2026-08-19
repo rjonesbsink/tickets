@@ -46,7 +46,7 @@ function set_size() {
     set_fontsizes(viewportwidth, "fullscreen");
     }
 </SCRIPT>
-<SCRIPT TYPE="application/x-javascript" src="./js/wz_tooltip.js"></SCRIPT>
+<SCRIPT TYPE="application/x-javascript" src="./js/wz_tooltip.js<?php if(function_exists('js_ver')) print js_ver('js/wz_tooltip.js');?>"></SCRIPT>
             <DIV id = "outer" style='position: absolute; left: 0px; width: 90%;'>
                 <DIV CLASS='header text_large' style = "height:32px; width: 100%; float: none; text-align: center;">
                     <SPAN ID='theHeading' CLASS='header text_bold text_big' STYLE='background-color: inherit;'><b>Viewing <?php print get_text('Member');?> Data for "<?php print e($row['field2']);?> <?php print e($row['field1']);?>"</b></SPAN>

@@ -53,9 +53,9 @@ BODY {font-size: 0.9vw;}
 <SCRIPT>
 var thelevel = "<?php print $_SESSION['level'];?>";
 </SCRIPT>
-<SCRIPT SRC="./js/jss.js" TYPE="application/x-javascript"></SCRIPT>
-<SCRIPT SRC="./js/misc_function.js" TYPE="application/x-javascript"></SCRIPT>
-<SCRIPT SRC="./js/messaging.js" TYPE="application/x-javascript"></SCRIPT>
+<SCRIPT SRC="./js/jss.js<?php if(function_exists('js_ver')) print js_ver('js/jss.js');?>" TYPE="application/x-javascript"></SCRIPT>
+<SCRIPT SRC="./js/misc_function.js<?php if(function_exists('js_ver')) print js_ver('js/misc_function.js');?>" TYPE="application/x-javascript"></SCRIPT>
+<SCRIPT SRC="./js/messaging.js<?php if(function_exists('js_ver')) print js_ver('js/messaging.js');?>" TYPE="application/x-javascript"></SCRIPT>
 <SCRIPT>
 window.onresize=function(){set_heights();}
 var viewportwidth, viewportheight, outsideHeight, remainHeight, folderlHeight, messagesHeight, folderlistHeight;

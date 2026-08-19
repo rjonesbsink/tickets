@@ -46,8 +46,8 @@ $help7 .= "Your own operation will determine what these are and how many you wil
 <META HTTP-EQUIV="Pragma" CONTENT="NO-CACHE" />
 <META HTTP-EQUIV="Content-Script-Type"    CONTENT="application/x-javascript" />
 <LINK REL=StyleSheet HREF="stylesheet.php?version=<?php print time();?>" TYPE="text/css">
-<SCRIPT SRC="./js/misc_function.js" TYPE="application/x-javascript"></SCRIPT>
-<SCRIPT SRC="./js/jscolor/jscolor.js"></SCRIPT>
+<SCRIPT SRC="./js/misc_function.js<?php if(function_exists('js_ver')) print js_ver('js/misc_function.js');?>" TYPE="application/x-javascript"></SCRIPT>
+<SCRIPT SRC="./js/jscolor/jscolor.js<?php if(function_exists('js_ver')) print js_ver('js/jscolor/jscolor.js');?>"></SCRIPT>
 <STYLE type="text/css">
 .hover     { margin-left: 4px; font-size: 14px; color: #000000; border: 2px inset #FFFFFF; float: none; background: #DEE3E7; font-weight: bold; cursor: pointer;}
 .plain     { margin-left: 4px; font-size: 14px; color: #000000; border: 2px outset #FFFFFF; float: none; background: #EFEFEF; font-weight: bold; cursor: pointer;}

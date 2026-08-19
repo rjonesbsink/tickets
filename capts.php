@@ -45,8 +45,8 @@ $func = (empty($_POST))? "l":$_POST['func'];
 <META HTTP-EQUIV="Pragma" CONTENT="NO-CACHE">
 <META HTTP-EQUIV="Content-Script-Type"    CONTENT="application/x-javascript" />
 <LINK REL=StyleSheet HREF="stylesheet.php" TYPE="text/css" />
-<SCRIPT TYPE="application/x-javascript" SRC="./js/jss.js"></SCRIPT>
-<SCRIPT TYPE="application/x-javascript" SRC="./js/misc_function.js"></SCRIPT>
+<SCRIPT TYPE="application/x-javascript" SRC="./js/jss.js<?php if(function_exists('js_ver')) print js_ver('js/jss.js');?>"></SCRIPT>
+<SCRIPT TYPE="application/x-javascript" SRC="./js/misc_function.js<?php if(function_exists('js_ver')) print js_ver('js/misc_function.js');?>"></SCRIPT>
 <SCRIPT>
     function do_edit(in_id) {
 <?php                                // 3/19/11
@@ -61,7 +61,7 @@ $func = (empty($_POST))? "l":$_POST['func'];
 </SCRIPT>
 </HEAD>
 <BODY>
-<SCRIPT TYPE="application/x-javascript" src="./js/wz_tooltip.js"></SCRIPT><!-- 1/3/10 -->
+<SCRIPT TYPE="application/x-javascript" src="./js/wz_tooltip.js<?php if(function_exists('js_ver')) print js_ver('js/wz_tooltip.js');?>"></SCRIPT><!-- 1/3/10 -->
 
     <FORM NAME = 'to_edit_form' METHOD = 'post' ACTION = '<?php print basename(__FILE__);?>'>
         <INPUT TYPE ='hidden' NAME = 'frm_id' VALUE='' />

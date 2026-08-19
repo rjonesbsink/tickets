@@ -128,22 +128,22 @@ input.btn_not_chkd {margin-top: 5px; width: 160px; height: 50px; color:#050; bac
 input.btn_smaller {margin-top: 5px; width: 160px; height: 50px; color:#050; background-color:#DEE3E7;  border-color: #696 #363 #363 #696; border-width: 4px; border-STYLE: outset;text-align: center; border-radius:.5em;}
 input:hover {background-color: white; border-width: 4px; border-STYLE: outset;}
 </STYLE>
-<SCRIPT TYPE="application/x-javascript" SRC="./js/jss.js"></SCRIPT>
-<SCRIPT TYPE="application/x-javascript" SRC="./js/misc_function.js"></SCRIPT>
-<SCRIPT TYPE="application/x-javascript" SRC="./js/domready.js"></script>
-<SCRIPT SRC="./js/messaging.js" TYPE="application/x-javascript"></SCRIPT>
-<script src="./js/proj4js.js"></script>
-<script src="./js/proj4-compressed.js"></script>
-<script src="./js/leaflet1/leaflet.js"></script>
-<script src="./js/leaflet1/leaflet-compat.js"></script>
-<script src="./js/proj4leaflet.js"></script>
-<script src="./js/leaflet/KML.js"></script>
-<script src="./js/leaflet/gpx.js"></script>
-<script src="./js/osopenspace.js"></script>
-<script src="./js/leaflet-openweathermap.js"></script>
+<SCRIPT TYPE="application/x-javascript" SRC="./js/jss.js<?php if(function_exists('js_ver')) print js_ver('js/jss.js');?>"></SCRIPT>
+<SCRIPT TYPE="application/x-javascript" SRC="./js/misc_function.js<?php if(function_exists('js_ver')) print js_ver('js/misc_function.js');?>"></SCRIPT>
+<SCRIPT TYPE="application/x-javascript" SRC="./js/domready.js<?php if(function_exists('js_ver')) print js_ver('js/domready.js');?>"></script>
+<SCRIPT SRC="./js/messaging.js<?php if(function_exists('js_ver')) print js_ver('js/messaging.js');?>" TYPE="application/x-javascript"></SCRIPT>
+<script src="./js/proj4js.js<?php if(function_exists('js_ver')) print js_ver('js/proj4js.js');?>"></script>
+<script src="./js/proj4-compressed.js<?php if(function_exists('js_ver')) print js_ver('js/proj4-compressed.js');?>"></script>
+<script src="./js/leaflet1/leaflet.js<?php if(function_exists('js_ver')) print js_ver('js/leaflet1/leaflet.js');?>"></script>
+<script src="./js/leaflet1/leaflet-compat.js<?php if(function_exists('js_ver')) print js_ver('js/leaflet1/leaflet-compat.js');?>"></script>
+<script src="./js/proj4leaflet.js<?php if(function_exists('js_ver')) print js_ver('js/proj4leaflet.js');?>"></script>
+<script src="./js/leaflet/KML.js<?php if(function_exists('js_ver')) print js_ver('js/leaflet/KML.js');?>"></script>
+<script src="./js/leaflet/gpx.js<?php if(function_exists('js_ver')) print js_ver('js/leaflet/gpx.js');?>"></script>
+<script src="./js/osopenspace.js<?php if(function_exists('js_ver')) print js_ver('js/osopenspace.js');?>"></script>
+<script src="./js/leaflet-openweathermap.js<?php if(function_exists('js_ver')) print js_ver('js/leaflet-openweathermap.js');?>"></script>
 <script src="./js/Control.Geocoder.js<?php if(function_exists('js_ver')) print js_ver('js/Control.Geocoder.js');?>"></script>
-<script type="application/x-javascript" src="./js/usng.js"></script>
-<script type="application/x-javascript" src="./js/osgb.js"></script>
+<script type="application/x-javascript" src="./js/usng.js<?php if(function_exists('js_ver')) print js_ver('js/usng.js');?>"></script>
+<script type="application/x-javascript" src="./js/osgb.js<?php if(function_exists('js_ver')) print js_ver('js/osgb.js');?>"></script>
 <?php
     if ($_SESSION['internet']) {
         $api_key = get_variable('gmaps_api_key');
@@ -152,21 +152,21 @@ input:hover {background-color: white; border-width: 4px; border-STYLE: outset;}
             if($https) {
 ?>
                 <script src="https://maps.google.com/maps/api/js?<?php print $key_str;?>"></script>
-                <script src="./js/Google.js"></script>
+                <script src="./js/Google.js<?php if(function_exists('js_ver')) print js_ver('js/Google.js');?>"></script>
 <?php
                 } else {
 ?>
                 <script src="http://maps.google.com/maps/api/js?<?php print $key_str;?>"></script>
-                <script src="./js/Google.js"></script>
+                <script src="./js/Google.js<?php if(function_exists('js_ver')) print js_ver('js/Google.js');?>"></script>
 <?php
                 }
             }
         }
 ?>
 <script type="application/x-javascript" src="./js/osm_map_functions.js<?php if(function_exists('js_ver')) print js_ver('js/osm_map_functions.js');?>"></script>
-<script type="application/x-javascript" src="./js/L.Graticule.js"></script>
-<script type="application/x-javascript" src="./js/leaflet-providers.js"></script>
-<script type="application/x-javascript" src="./js/geotools2.js"></script>
+<script type="application/x-javascript" src="./js/L.Graticule.js<?php if(function_exists('js_ver')) print js_ver('js/L.Graticule.js');?>"></script>
+<script type="application/x-javascript" src="./js/leaflet-providers.js<?php if(function_exists('js_ver')) print js_ver('js/leaflet-providers.js');?>"></script>
+<script type="application/x-javascript" src="./js/geotools2.js<?php if(function_exists('js_ver')) print js_ver('js/geotools2.js');?>"></script>
 <SCRIPT>
 window.onresize=function(){set_size()};
 </SCRIPT>
@@ -916,7 +916,7 @@ $gunload = "pageUnload();";
 <A NAME='top'></A>
 <DIV ID = "to_bottom" style='position:fixed; top: 2px; left:5 0px; height: 12px; width: 10px; z-index: 99;' onclick = "location.href = '#bottom';"><IMG SRC='markers/down.png'  BORDER=0 /></DIV>
 <DIV id='screenname' style='display: none;'>situation</DIV>
-<SCRIPT TYPE="application/x-javascript" src="./js/wz_tooltip.js"></SCRIPT>
+<SCRIPT TYPE="application/x-javascript" src="./js/wz_tooltip.js<?php if(function_exists('js_ver')) print js_ver('js/wz_tooltip.js');?>"></SCRIPT>
 
 <DIV ID = "div_ticket_id" STYLE="display:none;"></DIV>
 <DIV ID = "div_assign_id" STYLE="display:none;"></DIV>

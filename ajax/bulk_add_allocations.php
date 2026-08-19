@@ -101,7 +101,7 @@ function check_training_allocation($id, $type, $skill_id) {
 .olPopupCloseBox{background-image:url(img/close.gif) no-repeat;cursor:pointer;}
 </STYLE>
 <LINK REL=StyleSheet HREF="../default.css?version=<?php print time();?>" TYPE="text/css">
-<script src="../js/misc_function.js" type="text/javascript"></script>
+<script src="../js/misc_function.js<?php if(function_exists('js_ver')) print js_ver('js/misc_function.js');?>" type="text/javascript"></script>
 <SCRIPT>
 function CngClass(obj, the_class){
     $(obj).className=the_class;

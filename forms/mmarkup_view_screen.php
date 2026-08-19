@@ -188,7 +188,7 @@ function set_size() {
 </SCRIPT>
 </HEAD>
 <BODY>
-<SCRIPT TYPE="application/x-javascript" src="./js/wz_tooltip.js"></SCRIPT><!-- 1/3/10, 10/23/12 -->
+<SCRIPT TYPE="application/x-javascript" src="./js/wz_tooltip.js<?php if(function_exists('js_ver')) print js_ver('js/wz_tooltip.js');?>"></SCRIPT><!-- 1/3/10, 10/23/12 -->
     <DIV ID='to_bottom' style='position:fixed; top:2px; left:50px; height: 12px; width: 10px;' onclick = 'to_bottom()'><IMG SRC='markers/down.png'  BORDER=0 /></DIV>
     <DIV id = "outer" style='position: absolute; left: 0px;'>
         <DIV id = "leftcol" style='position: relative; left: 10px; float: left;'>

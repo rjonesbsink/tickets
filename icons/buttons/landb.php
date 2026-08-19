@@ -79,7 +79,7 @@ tr.front                     {height: 18px; }
 <?php
 $_func = (empty($_POST)) ?  "l" : $_POST['_func'];                            // list mode as default
 ?>
-<script type="text/javascript" src="./js/jscolor.js"></script>
+<script type="text/javascript" src="./js/jscolor.js<?php if(function_exists('js_ver')) print js_ver('js/jscolor.js');?>"></script>
 <SCRIPT src="http://maps.google.com/maps?file=api&amp;v=2.173&amp;sensor=false&amp;key=<?php print get_variable('gmaps_api_key');?>""></SCRIPT>
 
 <SCRIPT>

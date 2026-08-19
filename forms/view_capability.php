@@ -15,11 +15,11 @@ $query    = "SELECT *, UNIX_TIMESTAMP(_on) AS `_on` FROM `{$GLOBALS['mysql_prefi
 $result = db_query($query, [$id]);$row = $result ? stripslashes_deep($result->fetch_assoc()) : null;
 ?>
 <LINK REL=StyleSheet HREF="../stylesheet.php?version=<?php print time();?>" TYPE="text/css">
-<script src="../js/jquery-1.5.2.min.js" type="text/javascript"></script>
-<script type="text/javascript" src="../js/jquery.textarea-expander.js"></script>
-<script src="../js/jss.js" type="text/javascript"></script>
-<script src="../js/misc_function.js" type="text/javascript"></script>
-<SCRIPT TYPE="application/x-javascript" SRC="../js/jss.js"></SCRIPT>
+<script src="../js/jquery-1.5.2.min.js<?php if(function_exists('js_ver')) print js_ver('js/jquery-1.5.2.min.js');?>" type="text/javascript"></script>
+<script type="text/javascript" src="../js/jquery.textarea-expander.js<?php if(function_exists('js_ver')) print js_ver('js/jquery.textarea-expander.js');?>"></script>
+<script src="../js/jss.js<?php if(function_exists('js_ver')) print js_ver('js/jss.js');?>" type="text/javascript"></script>
+<script src="../js/misc_function.js<?php if(function_exists('js_ver')) print js_ver('js/misc_function.js');?>" type="text/javascript"></script>
+<SCRIPT TYPE="application/x-javascript" SRC="../js/jss.js<?php if(function_exists('js_ver')) print js_ver('js/jss.js');?>"></SCRIPT>
 <SCRIPT>
 window.onresize=function(){set_size()};
 var viewportwidth, viewportheight, outerwidth, outerheight, colwidth;

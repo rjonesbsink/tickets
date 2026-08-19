@@ -65,19 +65,19 @@ $iconurl = $icons_dir . $type_icon;
 	<!--[if lte IE 8]>
 		 <link rel="stylesheet" href="../js/leaflet/leaflet.ie.css" />
 	<![endif]-->
-	<SCRIPT TYPE="text/javascript" SRC="../js/misc_function.js"></SCRIPT>	<!-- 5/3/11 -->	
-	<SCRIPT TYPE="text/javascript" SRC="../js/domready.js"></script>
-	<script src="../js/proj4js.js"></script>
-	<script src="../js/proj4-compressed.js"></script>
-	<script src="../js/leaflet1/leaflet.js"></script>
-<script src="../js/leaflet1/leaflet-compat.js"></script>
-	<script src="../js/proj4leaflet.js"></script>
-	<script src="../js/leaflet/KML.js"></script>  
-	<script src="../js/leaflet-openweathermap.js"></script>
-	<script src="../js/OSOpenspace.js"></script>
+	<SCRIPT TYPE="text/javascript" SRC="../js/misc_function.js<?php if(function_exists('js_ver')) print js_ver('js/misc_function.js');?>"></SCRIPT>	<!-- 5/3/11 -->	
+	<SCRIPT TYPE="text/javascript" SRC="../js/domready.js<?php if(function_exists('js_ver')) print js_ver('js/domready.js');?>"></script>
+	<script src="../js/proj4js.js<?php if(function_exists('js_ver')) print js_ver('js/proj4js.js');?>"></script>
+	<script src="../js/proj4-compressed.js<?php if(function_exists('js_ver')) print js_ver('js/proj4-compressed.js');?>"></script>
+	<script src="../js/leaflet1/leaflet.js<?php if(function_exists('js_ver')) print js_ver('js/leaflet1/leaflet.js');?>"></script>
+<script src="../js/leaflet1/leaflet-compat.js<?php if(function_exists('js_ver')) print js_ver('js/leaflet1/leaflet-compat.js');?>"></script>
+	<script src="../js/proj4leaflet.js<?php if(function_exists('js_ver')) print js_ver('js/proj4leaflet.js');?>"></script>
+	<script src="../js/leaflet/KML.js<?php if(function_exists('js_ver')) print js_ver('js/leaflet/KML.js');?>"></script>  
+	<script src="../js/leaflet-openweathermap.js<?php if(function_exists('js_ver')) print js_ver('js/leaflet-openweathermap.js');?>"></script>
+	<script src="../js/OSOpenspace.js<?php if(function_exists('js_ver')) print js_ver('js/OSOpenspace.js');?>"></script>
 	<script src="../js/Control.Geocoder.js<?php if(function_exists('js_ver')) print js_ver('js/Control.Geocoder.js');?>"></script>
 	<script type="text/javascript" src="../js/osm_map_functions.js.php"></script>
-	<script type="text/javascript" src="../js/L.Graticule.js"></script>
+	<script type="text/javascript" src="../js/L.Graticule.js<?php if(function_exists('js_ver')) print js_ver('js/L.Graticule.js');?>"></script>
 <SCRIPT>
 window.onresize=function(){set_size()};
 

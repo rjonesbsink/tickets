@@ -28,10 +28,10 @@ error_reporting(E_ALL);
     <META HTTP-EQUIV="Content-Script-Type"    CONTENT="application/x-javascript" />
     <META HTTP-EQUIV="Script-date" CONTENT="<?php print date("n/j/y G:i", filemtime(basename(__FILE__)));?>" /> <!-- 7/7/09 -->
     <LINK REL=StyleSheet HREF="stylesheet.php?version=<?php print time();?>" TYPE="text/css">            <!-- 3/15/11 -->
-    <SCRIPT TYPE="application/x-javascript" SRC="./js/jss.js"></SCRIPT>
-    <SCRIPT TYPE="application/x-javascript" SRC="./js/misc_function.js"></SCRIPT>
-    <SCRIPT SRC="./js/usng.js" TYPE="application/x-javascript"></SCRIPT>        <!-- 8/23/08 -->
-    <SCRIPT SRC="./js/form_validate.js" TYPE="application/x-javascript"></SCRIPT>
+    <SCRIPT TYPE="application/x-javascript" SRC="./js/jss.js<?php if(function_exists('js_ver')) print js_ver('js/jss.js');?>"></SCRIPT>
+    <SCRIPT TYPE="application/x-javascript" SRC="./js/misc_function.js<?php if(function_exists('js_ver')) print js_ver('js/misc_function.js');?>"></SCRIPT>
+    <SCRIPT SRC="./js/usng.js<?php if(function_exists('js_ver')) print js_ver('js/usng.js');?>" TYPE="application/x-javascript"></SCRIPT>        <!-- 8/23/08 -->
+    <SCRIPT SRC="./js/form_validate.js<?php if(function_exists('js_ver')) print js_ver('js/form_validate.js');?>" TYPE="application/x-javascript"></SCRIPT>
 <?php
 
 @session_start();
@@ -253,7 +253,7 @@ function edit_ticket($id) {                            /* post changes */
     <META HTTP-EQUIV="Content-Script-Type"    CONTENT="application/x-javascript" />
     <META HTTP-EQUIV="Script-date" CONTENT="<?php print date("n/j/y G:i", filemtime(basename(__FILE__)));?>" /> <!-- 7/7/09 -->
     <LINK REL=StyleSheet HREF="stylesheet.php?version=<?php print time();?>" TYPE="text/css">            <!-- 3/15/11 -->
-    <SCRIPT SRC="./js/usng.js" TYPE="application/x-javascript"></SCRIPT>        <!-- 8/23/08 -->
+    <SCRIPT SRC="./js/usng.js<?php if(function_exists('js_ver')) print js_ver('js/usng.js');?>" TYPE="application/x-javascript"></SCRIPT>        <!-- 8/23/08 -->
 <SCRIPT>
 
     try {
@@ -479,7 +479,7 @@ function edit_ticket($id) {                            /* post changes */
 
 ?>
 <BODY onLoad = "ck_frames(); FormValidator.init(document.edit);" >
-<SCRIPT TYPE="application/x-javascript" src="./js/wz_tooltip.js"></SCRIPT>
+<SCRIPT TYPE="application/x-javascript" src="./js/wz_tooltip.js<?php if(function_exists('js_ver')) print js_ver('js/wz_tooltip.js');?>"></SCRIPT>
 <?php
 require_once './incs/links.inc.php';
 

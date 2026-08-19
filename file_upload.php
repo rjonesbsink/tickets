@@ -67,7 +67,7 @@ $select_u .= "</SELECT>";
                     padding: 4px 0.5em; text-decoration: none; float: left; background-color: #EFEFEF; font-weight: bolder; cursor: pointer; }
       </STYLE>
     <LINK REL=StyleSheet HREF="stylesheet.php?version=<?php print time();?>" TYPE="text/css">
-    <script src="./js/misc_function.js" type="application/x-javascript"></script>
+    <script src="./js/misc_function.js<?php if(function_exists('js_ver')) print js_ver('js/misc_function.js');?>" type="application/x-javascript"></script>
     <script type="application/x-javascript">
 
     function CngClass(obj, the_class){

@@ -116,8 +116,8 @@ for ($i = 0; $i < $count-1; $i++) {
 <STYLE type="text/css">
     .message { FONT-WEIGHT: bold; FONT-SIZE: 2em; COLOR: #0000FF; FONT-STYLE: normal;}
 </STYLE>
-<SCRIPT TYPE="application/x-javascript" SRC="./js/jss.js"></SCRIPT>
-<SCRIPT SRC="./js/misc_function.js"></SCRIPT>
+<SCRIPT TYPE="application/x-javascript" SRC="./js/jss.js<?php if(function_exists('js_ver')) print js_ver('js/jss.js');?>"></SCRIPT>
+<SCRIPT SRC="./js/misc_function.js<?php if(function_exists('js_ver')) print js_ver('js/misc_function.js');?>"></SCRIPT>
 <SCRIPT SRC='./js/md5.js'></SCRIPT>
 <SCRIPT>
     window.onresize=function(){set_size();}

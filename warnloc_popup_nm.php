@@ -48,8 +48,8 @@ $row = $result ? $result->fetch_assoc() : null;
     .wrap_label { width: 100px; background-color: #707070; font-size: 12px; color: #FFFFFF; font-weight: bold; font-style: normal; font-family: Verdana, Arial, Helvetica, sans-serif; text-decoration: none; }
     .tab_row { border: 1px solid #CECECE; width: 300px; }
       </STYLE>
-    <SCRIPT SRC="./js/misc_function.js" TYPE="application/x-javascript"></SCRIPT>
-    <SCRIPT SRC="./js/suggest.js" TYPE="application/x-javascript"></SCRIPT>
+    <SCRIPT SRC="./js/misc_function.js<?php if(function_exists('js_ver')) print js_ver('js/misc_function.js');?>" TYPE="application/x-javascript"></SCRIPT>
+    <SCRIPT SRC="./js/suggest.js<?php if(function_exists('js_ver')) print js_ver('js/suggest.js');?>" TYPE="application/x-javascript"></SCRIPT>
     <SCRIPT>
     function ck_frames() {        // onLoad = "ck_frames()"
         }        // end function ck_frames()

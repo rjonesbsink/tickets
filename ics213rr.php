@@ -47,8 +47,8 @@ td            { text-align:left;}
 .bordered_left    {border-left: solid 2px black;}
 </STYLE>
 <script src = "./js/jquery-1.4.2.min.js"></script>
-<script src="./js/jss.js" TYPE="application/x-javascript"></script>
-<script src="./js/misc_function.js" TYPE="application/x-javascript"></script>
+<script src="./js/jss.js<?php if(function_exists('js_ver')) print js_ver('js/jss.js');?>" TYPE="application/x-javascript"></script>
+<script src="./js/misc_function.js<?php if(function_exists('js_ver')) print js_ver('js/misc_function.js');?>" TYPE="application/x-javascript"></script>
 
 </HEAD>
 <?php

@@ -469,8 +469,8 @@ function do_login($requested_page, $outinfo = false, $hh = false, $na = false) {
         <STYLE type="text/css">
         input        {background-color:transparent;}        /* Benefit IE radio buttons */
           </STYLE>
-        <SCRIPT TYPE="application/x-javascript" SRC="./js/jss.js"></SCRIPT>
-        <SCRIPT TYPE="application/x-javascript" SRC="./js/misc_function.js"></SCRIPT>
+        <SCRIPT TYPE="application/x-javascript" SRC="./js/jss.js<?php if(function_exists('js_ver')) print js_ver('js/jss.js');?>"></SCRIPT>
+        <SCRIPT TYPE="application/x-javascript" SRC="./js/misc_function.js<?php if(function_exists('js_ver')) print js_ver('js/misc_function.js');?>"></SCRIPT>
         <SCRIPT defer="defer">    <!-- 11/18/10 -->
         window.onresize=function(){set_size()};
         var viewportwidth;
@@ -663,7 +663,7 @@ function do_login($requested_page, $outinfo = false, $hh = false, $na = false) {
         print ($hh)? "\n\t<BODY onLoad = 'do_hh_onload(); set_size();'>\n" : "\n\t<BODY onLoad = 'do_onload(); set_size();'>\n";        // 2/24/09
 ?>
         <CENTER>
-        <SCRIPT TYPE="application/x-javascript" src="./js/wz_tooltip.js"></SCRIPT>
+        <SCRIPT TYPE="application/x-javascript" src="./js/wz_tooltip.js<?php if(function_exists('js_ver')) print js_ver('js/wz_tooltip.js');?>"></SCRIPT>
         <DIV CLASS='even' style='position: absolute; top: 5%; right: 20%; width: 60%; border: 1px outset #707070;'><BR /><BR />
 <?php
         if(get_variable('_version') != '') print "<SPAN CLASS='text_large text_bold text_black'>" . get_variable('login_banner')."</SPAN><BR /><BR />";

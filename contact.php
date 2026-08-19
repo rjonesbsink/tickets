@@ -53,7 +53,7 @@ $randString = genRandomString();
     TEXTAREA { clear: both;    font-size: 12px; }
     .legend { font-weight: bold; font-size: 14px; padding: 5px; background: #0000FF; border: 3px inset #FFFFFF; color: #FFFFFF; }
     </STYLE>
-    <script src="./js/misc_function.js" type="application/x-javascript"></script>
+    <script src="./js/misc_function.js<?php if(function_exists('js_ver')) print js_ver('js/misc_function.js');?>" type="application/x-javascript"></script>
 <SCRIPT>
 
 function $() {

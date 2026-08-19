@@ -34,8 +34,8 @@ $disposition = get_text("Disposition");                // 12/1/10
 <![endif]-->
 <link rel="stylesheet" href="./js/Control.Geocoder.css" />
 <link rel="stylesheet" href="./js/leaflet-openweathermap.css" />
-<SCRIPT TYPE="application/x-javascript" SRC="./js/jss.js"></SCRIPT>
-<SCRIPT TYPE="application/x-javascript" SRC="./js/misc_function.js"></SCRIPT>
+<SCRIPT TYPE="application/x-javascript" SRC="./js/jss.js<?php if(function_exists('js_ver')) print js_ver('js/jss.js');?>"></SCRIPT>
+<SCRIPT TYPE="application/x-javascript" SRC="./js/misc_function.js<?php if(function_exists('js_ver')) print js_ver('js/misc_function.js');?>"></SCRIPT>
 <SCRIPT>
 function ck_frames() {        //  onLoad = "ck_frames()"
     if(self.location.href==parent.location.href) {

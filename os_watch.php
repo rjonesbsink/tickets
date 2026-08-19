@@ -42,8 +42,8 @@ td:         font-size: 1.0em;
 th:            font-weight: 100;  text-align: center;
 td.closed:  text-decoration: line-through;
 </style>
-<SCRIPT TYPE="application/x-javascript" SRC="./js/jss.js"></SCRIPT>
-<SCRIPT TYPE="application/x-javascript" SRC="./js/misc_function.js"></SCRIPT>
+<SCRIPT TYPE="application/x-javascript" SRC="./js/jss.js<?php if(function_exists('js_ver')) print js_ver('js/jss.js');?>"></SCRIPT>
+<SCRIPT TYPE="application/x-javascript" SRC="./js/misc_function.js<?php if(function_exists('js_ver')) print js_ver('js/misc_function.js');?>"></SCRIPT>
 <script>
 var do_LOG          = 10;
 var do_LOG_DB      = 11;
@@ -244,7 +244,7 @@ switch ($mode) {
 
 ?>
 <BODY onload = "reSizeScr(); document.getElementById('data_tbl').style.overflow = 'auto'; <?php echo $do_audible; ?> ">            <!-- window.resizeBy(-200, -100); window.resizeTo(aWidth, aHeight) -->
-<SCRIPT TYPE="application/x-javascript" src="./js/wz_tooltip.js"></SCRIPT>
+<SCRIPT TYPE="application/x-javascript" src="./js/wz_tooltip.js<?php if(function_exists('js_ver')) print js_ver('js/wz_tooltip.js');?>"></SCRIPT>
 <form name = "osw_form" method = post action = "<?php echo basename(__FILE__) ;?>" >
 <input type = hidden name = "mode" value = "<?php echo $mode;?>" />
 <input type = hidden name = "ref" value = "" />

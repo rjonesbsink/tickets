@@ -57,8 +57,8 @@ $signals_list .= "</SELECT>\n";
     <META HTTP-EQUIV="Content-Script-Type"    CONTENT="application/x-javascript" />
     <META HTTP-EQUIV="Script-date" CONTENT="8/24/08" />
     <LINK REL=StyleSheet HREF="stylesheet.php" TYPE="text/css" />
-    <script src="./js/jss.js" type="application/x-javascript"></script>
-    <script src="./js/misc_function.js" type="application/x-javascript"></script>
+    <script src="./js/jss.js<?php if(function_exists('js_ver')) print js_ver('js/jss.js');?>" type="application/x-javascript"></script>
+    <script src="./js/misc_function.js<?php if(function_exists('js_ver')) print js_ver('js/misc_function.js');?>" type="application/x-javascript"></script>
 <SCRIPT>
 
     try {

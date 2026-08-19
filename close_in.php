@@ -40,8 +40,8 @@ $ticket_id = isset($_GET['ticket_id']) ? sanitize_int($_GET['ticket_id']) : 0;
 <META HTTP-EQUIV="Content-Script-Type"    CONTENT="application/x-javascript" />
 <META HTTP-EQUIV="Script-date" CONTENT="<?php print date("n/j/y G:i", filemtime(basename(__FILE__)));?>" />
 <LINK REL=StyleSheet HREF="stylesheet.php" TYPE="text/css" />
-<SCRIPT TYPE="application/x-javascript" SRC="./js/jss.js"></SCRIPT>
-<SCRIPT TYPE="application/x-javascript" SRC="./js/misc_function.js"></SCRIPT>
+<SCRIPT TYPE="application/x-javascript" SRC="./js/jss.js<?php if(function_exists('js_ver')) print js_ver('js/jss.js');?>"></SCRIPT>
+<SCRIPT TYPE="application/x-javascript" SRC="./js/misc_function.js<?php if(function_exists('js_ver')) print js_ver('js/misc_function.js');?>"></SCRIPT>
 </HEAD>
 <?php
 

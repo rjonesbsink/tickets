@@ -134,17 +134,17 @@ $lng = $row['lng'];
     div.contentwrapper { width: 260px; background-color: #F0F0F0; cursor: normal;}
     .text-labels {font-size: 2em; font-weight: 700;}
 </STYLE>
-<SCRIPT TYPE="application/x-javascript" SRC="../js/misc_function.js"></SCRIPT>    <!-- 5/3/11 -->
-<SCRIPT TYPE="application/x-javascript" SRC="../js/domready.js"></script>
-<script src="../js/proj4js.js"></script>
-<script src="../js/proj4-compressed.js"></script>
-<script src="../js/leaflet1/leaflet.js"></script>
-<script src="../js/leaflet1/leaflet-compat.js"></script>
-<script src="../js/proj4leaflet.js"></script>
-<script src="../js/leaflet/KML.js"></script>
-<script src="../js/leaflet/gpx.js"></script>
-<script src="../js/leaflet-openweathermap.js"></script>
-<script src="../js/osopenspace.js"></script>
+<SCRIPT TYPE="application/x-javascript" SRC="../js/misc_function.js<?php if(function_exists('js_ver')) print js_ver('js/misc_function.js');?>"></SCRIPT>    <!-- 5/3/11 -->
+<SCRIPT TYPE="application/x-javascript" SRC="../js/domready.js<?php if(function_exists('js_ver')) print js_ver('js/domready.js');?>"></script>
+<script src="../js/proj4js.js<?php if(function_exists('js_ver')) print js_ver('js/proj4js.js');?>"></script>
+<script src="../js/proj4-compressed.js<?php if(function_exists('js_ver')) print js_ver('js/proj4-compressed.js');?>"></script>
+<script src="../js/leaflet1/leaflet.js<?php if(function_exists('js_ver')) print js_ver('js/leaflet1/leaflet.js');?>"></script>
+<script src="../js/leaflet1/leaflet-compat.js<?php if(function_exists('js_ver')) print js_ver('js/leaflet1/leaflet-compat.js');?>"></script>
+<script src="../js/proj4leaflet.js<?php if(function_exists('js_ver')) print js_ver('js/proj4leaflet.js');?>"></script>
+<script src="../js/leaflet/KML.js<?php if(function_exists('js_ver')) print js_ver('js/leaflet/KML.js');?>"></script>
+<script src="../js/leaflet/gpx.js<?php if(function_exists('js_ver')) print js_ver('js/leaflet/gpx.js');?>"></script>
+<script src="../js/leaflet-openweathermap.js<?php if(function_exists('js_ver')) print js_ver('js/leaflet-openweathermap.js');?>"></script>
+<script src="../js/osopenspace.js<?php if(function_exists('js_ver')) print js_ver('js/osopenspace.js');?>"></script>
 <script src="../js/Control.Geocoder.js<?php if(function_exists('js_ver')) print js_ver('js/Control.Geocoder.js');?>"></script>
 <?php
 if ($_SESSION['internet']) {
@@ -153,13 +153,13 @@ if ($_SESSION['internet']) {
     if($key_str) {
 ?>
         <script src="http://maps.google.com/maps/api/js?<?php print $key_str;?>"></script>
-        <script type="application/x-javascript" src="./js/Google.js"></script>
+        <script type="application/x-javascript" src="./js/Google.js<?php if(function_exists('js_ver')) print js_ver('js/Google.js');?>"></script>
 <?php
         }
     }
 ?>
-<script type="application/x-javascript" src="../js/L.Graticule.js"></script>
-<script type="application/x-javascript" src="../js/leaflet-providers.js"></script>
+<script type="application/x-javascript" src="../js/L.Graticule.js<?php if(function_exists('js_ver')) print js_ver('js/L.Graticule.js');?>"></script>
+<script type="application/x-javascript" src="../js/leaflet-providers.js<?php if(function_exists('js_ver')) print js_ver('js/leaflet-providers.js');?>"></script>
 </HEAD>
 <?php
 $styleStr = "style='background-color: " . get_css("row_light", $day_night) . "; color: " . get_css("row_light_text", $day_night) . ";'";

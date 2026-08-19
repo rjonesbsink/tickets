@@ -485,21 +485,21 @@ $get_add = ((empty($_GET) || ((!empty($_GET)) && (empty ($_GET['add'])))) ) ? ""
             if($https) {
 ?>
                 <script src="https://maps.google.com/maps/api/js?<?php print $key_str;?>"></script>
-                <script src="./js/Google.js"></script>
+                <script src="./js/Google.js<?php if(function_exists('js_ver')) print js_ver('js/Google.js');?>"></script>
 <?php
                 } else {
 ?>
                 <script src="http://maps.google.com/maps/api/js?<?php print $key_str;?>"></script>
-                <script src="./js/Google.js"></script>
+                <script src="./js/Google.js<?php if(function_exists('js_ver')) print js_ver('js/Google.js');?>"></script>
 <?php
                 }
             }
         }
 ?>
-<SCRIPT SRC="./js/usng.js" TYPE="application/x-javascript"></SCRIPT>
+<SCRIPT SRC="./js/usng.js<?php if(function_exists('js_ver')) print js_ver('js/usng.js');?>" TYPE="application/x-javascript"></SCRIPT>
 <SCRIPT SRC='./js/jscoord.js' TYPE="application/x-javascript"></SCRIPT>        <!-- coordinate conversion 12/10/10 -->
-<SCRIPT SRC="./js/misc_function.js" TYPE="application/x-javascript"></SCRIPT> <!-- 7/22/10 -->
-<SCRIPT SRC="./js/form_validate.js" TYPE="application/x-javascript"></SCRIPT>
+<SCRIPT SRC="./js/misc_function.js<?php if(function_exists('js_ver')) print js_ver('js/misc_function.js');?>" TYPE="application/x-javascript"></SCRIPT> <!-- 7/22/10 -->
+<SCRIPT SRC="./js/form_validate.js<?php if(function_exists('js_ver')) print js_ver('js/form_validate.js');?>" TYPE="application/x-javascript"></SCRIPT>
 
 <SCRIPT>
     var colors = new Array ('odd', 'even');
@@ -1452,7 +1452,7 @@ $maptype = get_variable('maptype');    // 08/02/09
 </HEAD>
 
 <BODY onLoad="ck_frames();do_lock_pe(document.add); FormValidator.init(document.add); document.add.frm_street.focus(); load(<?php echo get_variable('def_lat'); ?>, <?php echo get_variable('def_lng'); ?>, <?php echo get_variable('def_zoom'); ?>)" onUnload="GUnload()">  <!-- <?php print __LINE__;?> -->        <!-- // 8/23/08 -->
-<SCRIPT TYPE="application/x-javascript" src="./js/wz_tooltip.js"></SCRIPT>
+<SCRIPT TYPE="application/x-javascript" src="./js/wz_tooltip.js<?php if(function_exists('js_ver')) print js_ver('js/wz_tooltip.js');?>"></SCRIPT>
 
 <?php
 require_once './incs/links.inc.php';

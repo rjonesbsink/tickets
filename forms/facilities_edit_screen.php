@@ -32,7 +32,7 @@ window.onresize=function(){set_size();}
 <?php
 require_once './incs/all_forms_js_variables.inc.php';
 ?>
-<SCRIPT SRC="./js/form_validate.js" TYPE="application/x-javascript"></SCRIPT>
+<SCRIPT SRC="./js/form_validate.js<?php if(function_exists('js_ver')) print js_ver('js/form_validate.js');?>" TYPE="application/x-javascript"></SCRIPT>
 <SCRIPT>
 var theBounds = <?php echo json_encode(get_tile_bounds("./_osm/tiles")); ?>;
 var mapWidth;

@@ -199,7 +199,7 @@ function do_tab(tabid, suffix, lat, lng) {
 ?>
 <DIV id='screenname' style='display: none;'>responders</DIV>
 <DIV ID='to_bottom' style="position: fixed; top: 20px; left: 20px; height: 12px; width: 10px;" onclick = "location.href = '#bottom';"><IMG SRC="markers/down.png" BORDER=0 ID = "down"/></div>
-<SCRIPT TYPE="application/x-javascript" src="./js/wz_tooltip.js"></SCRIPT><!-- 1/3/10 -->
+<SCRIPT TYPE="application/x-javascript" src="./js/wz_tooltip.js<?php if(function_exists('js_ver')) print js_ver('js/wz_tooltip.js');?>"></SCRIPT><!-- 1/3/10 -->
 <DIV id = "outer" style='position: absolute; left: 0px;'>
     <DIV CLASS='header' style = "height:32px; width: 100%; float: none; text-align: center;">
         <A id='maj_incs' class='plainmi text_bold text_biggest' style='display: none;' onMouseover='do_hover_mi(this.id);' onMouseout='do_plain_mi(this.id);' HREF="maj_inc.php"></A>

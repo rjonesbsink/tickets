@@ -195,8 +195,8 @@ function show_top() {                // generates the document introduction
     td.my_plain    {background-color: white; white-space:nowrap;}
     tr td        {white-space:nowrap;}
     </STYLE>
-    <SCRIPT TYPE="application/x-javascript" SRC="./js/jss.js"></SCRIPT>
-    <SCRIPT TYPE="application/x-javascript" SRC="./js/misc_function.js"></SCRIPT>
+    <SCRIPT TYPE="application/x-javascript" SRC="./js/jss.js<?php if(function_exists('js_ver')) print js_ver('js/jss.js');?>"></SCRIPT>
+    <SCRIPT TYPE="application/x-javascript" SRC="./js/misc_function.js<?php if(function_exists('js_ver')) print js_ver('js/misc_function.js');?>"></SCRIPT>
     <SCRIPT>
 
     set_fontsizes(1200, 'fullscreen');
@@ -1244,7 +1244,7 @@ if(empty($_SESSION)) {        // expired?
             </SCRIPT>
             </HEAD>
             <BODY <?php print $onload_str;?> >
-            <SCRIPT TYPE="application/x-javascript" src="./js/wz_tooltip.js"></SCRIPT>
+            <SCRIPT TYPE="application/x-javascript" src="./js/wz_tooltip.js<?php if(function_exists('js_ver')) print js_ver('js/wz_tooltip.js');?>"></SCRIPT>
                 <CENTER>
 <?php
                 function get_un_stat_sel($s_id, $b_id) {                    // returns select list as string
@@ -2663,7 +2663,7 @@ if(empty($_SESSION)) {        // expired?
 
                 </HEAD>
                 <BODY  onLoad = 'reSizeScr(<?php print $lines;?> )'>
-                <SCRIPT TYPE="application/x-javascript" src="./js/wz_tooltip.js"></SCRIPT>
+                <SCRIPT TYPE="application/x-javascript" src="./js/wz_tooltip.js<?php if(function_exists('js_ver')) print js_ver('js/wz_tooltip.js');?>"></SCRIPT>
                 <CENTER>
 <?php
                 if ($lines == 0) {                                                // empty?

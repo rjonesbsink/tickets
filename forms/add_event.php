@@ -4,7 +4,7 @@
             WHERE `m`.`id`=? LIMIT 1";
         $result = db_query($query, [$id]);        $row = $result ? stripslashes_deep($result->fetch_assoc()) : null;
 ?>
-        <script src="./js/misc_function.js" type="text/javascript"></script>
+        <script src="./js/misc_function.js<?php if(function_exists('js_ver')) print js_ver('js/misc_function.js');?>" type="text/javascript"></script>
         <SCRIPT>
         window.onresize=function(){set_size()};
         var viewportwidth, viewportheight, outerwidth, outerheight, colwidth, leftcolwidth, rightcolwidth;

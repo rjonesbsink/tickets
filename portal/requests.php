@@ -38,8 +38,8 @@ function get_user_name($the_id) {
 .summ_td_label {text-align: left; border: 1px outset #FFFFFF; font-size: 12px; font-weight: bold; background-color: #707070; color: #FFFFFF; width: 15%;}
 .summ_td_data {border: 1px outset #FFFFFF; font-size: 14px; background-color: #CECECE; color: #000000; width: 8%;}
 </style>
-<SCRIPT SRC="../js/jss.js" TYPE="text/javascript"></SCRIPT>
-<SCRIPT SRC="../js/misc_function.js" TYPE="text/javascript"></SCRIPT>
+<SCRIPT SRC="../js/jss.js<?php if(function_exists('js_ver')) print js_ver('js/jss.js');?>" TYPE="text/javascript"></SCRIPT>
+<SCRIPT SRC="../js/misc_function.js<?php if(function_exists('js_ver')) print js_ver('js/misc_function.js');?>" TYPE="text/javascript"></SCRIPT>
 <SCRIPT>
 var viewportheight, viewportwidth
 var randomnumber;

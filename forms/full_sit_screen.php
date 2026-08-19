@@ -87,24 +87,24 @@ $routesUnits = (($locale == 0) || ($locale == 1)) ? 'imperial' : 'metric';
     .stagelink {color: blue; text-decoration: underline; white-space: nowrap;}
     .stagedistance {color: black; font-weight: bold; white-space: nowrap;}
     </STYLE>
-    <script src="./js/jss.js" type="application/x-javascript"></script>
-    <script src="./js/misc_function.js" type="application/x-javascript"></script>
-    <script src="./js/json2.js"></script>
-    <script src="./js/proj4js.js"></script>
-    <script src="./js/proj4-compressed.js"></script>
-    <script src="./js/leaflet1/leaflet.js"></script>
-    <script src="./js/leaflet1/leaflet-compat.js"></script>
-    <script src="./js/leaflet/leaflet-routing-machine.js"></script>
-    <script src="./js/L.Graticule.js" type="application/x-javascript"></script>
-    <script src="./js/leaflet-providers.js" type="application/x-javascript"></script>
-    <script src="./js/proj4leaflet.js"></script>
-    <script src="./js/leaflet/KML.js"></script>
-    <script src="./js/leaflet/gpx.js"></script>
-    <script src="./js/osopenspace.js"></script>
-    <script src="./js/leaflet-openweathermap.js"></script>
+    <script src="./js/jss.js<?php if(function_exists('js_ver')) print js_ver('js/jss.js');?>" type="application/x-javascript"></script>
+    <script src="./js/misc_function.js<?php if(function_exists('js_ver')) print js_ver('js/misc_function.js');?>" type="application/x-javascript"></script>
+    <script src="./js/json2.js<?php if(function_exists('js_ver')) print js_ver('js/json2.js');?>"></script>
+    <script src="./js/proj4js.js<?php if(function_exists('js_ver')) print js_ver('js/proj4js.js');?>"></script>
+    <script src="./js/proj4-compressed.js<?php if(function_exists('js_ver')) print js_ver('js/proj4-compressed.js');?>"></script>
+    <script src="./js/leaflet1/leaflet.js<?php if(function_exists('js_ver')) print js_ver('js/leaflet1/leaflet.js');?>"></script>
+    <script src="./js/leaflet1/leaflet-compat.js<?php if(function_exists('js_ver')) print js_ver('js/leaflet1/leaflet-compat.js');?>"></script>
+    <script src="./js/leaflet/leaflet-routing-machine.js<?php if(function_exists('js_ver')) print js_ver('js/leaflet/leaflet-routing-machine.js');?>"></script>
+    <script src="./js/L.Graticule.js<?php if(function_exists('js_ver')) print js_ver('js/L.Graticule.js');?>" type="application/x-javascript"></script>
+    <script src="./js/leaflet-providers.js<?php if(function_exists('js_ver')) print js_ver('js/leaflet-providers.js');?>" type="application/x-javascript"></script>
+    <script src="./js/proj4leaflet.js<?php if(function_exists('js_ver')) print js_ver('js/proj4leaflet.js');?>"></script>
+    <script src="./js/leaflet/KML.js<?php if(function_exists('js_ver')) print js_ver('js/leaflet/KML.js');?>"></script>
+    <script src="./js/leaflet/gpx.js<?php if(function_exists('js_ver')) print js_ver('js/leaflet/gpx.js');?>"></script>
+    <script src="./js/osopenspace.js<?php if(function_exists('js_ver')) print js_ver('js/osopenspace.js');?>"></script>
+    <script src="./js/leaflet-openweathermap.js<?php if(function_exists('js_ver')) print js_ver('js/leaflet-openweathermap.js');?>"></script>
     <script src="./js/Control.Geocoder.js<?php if(function_exists('js_ver')) print js_ver('js/Control.Geocoder.js');?>"></script>
-    <script src="./js/domready.js" type="application/x-javascript"></script>
-    <script src="./js/messaging.js" type="application/x-javascript"></script>
+    <script src="./js/domready.js<?php if(function_exists('js_ver')) print js_ver('js/domready.js');?>" type="application/x-javascript"></script>
+    <script src="./js/messaging.js<?php if(function_exists('js_ver')) print js_ver('js/messaging.js');?>" type="application/x-javascript"></script>
 <?php
     if ($_SESSION['internet']) {
         $api_key = get_variable('gmaps_api_key');
@@ -113,21 +113,21 @@ $routesUnits = (($locale == 0) || ($locale == 1)) ? 'imperial' : 'metric';
             if($https) {
 ?>
                 <script src="https://maps.google.com/maps/api/js?<?php print $key_str;?>"></script>
-                <script src="./js/Google.js"></script>
+                <script src="./js/Google.js<?php if(function_exists('js_ver')) print js_ver('js/Google.js');?>"></script>
 <?php
                 } else {
 ?>
                 <script src="http://maps.google.com/maps/api/js?<?php print $key_str;?>"></script>
-                <script src="./js/Google.js"></script>
+                <script src="./js/Google.js<?php if(function_exists('js_ver')) print js_ver('js/Google.js');?>"></script>
 <?php
                 }
             }
         }
 ?>
     <script src="./js/osm_map_functions.js<?php if(function_exists('js_ver')) print js_ver('js/osm_map_functions.js');?>" type="application/x-javascript"></script>
-    <script src="./js/usng.js" type="application/x-javascript"></script>
-    <script src="./js/osgb.js" type="application/x-javascript"></script>
-    <script src="./js/geotools2.js" type="application/x-javascript"></script>
+    <script src="./js/usng.js<?php if(function_exists('js_ver')) print js_ver('js/usng.js');?>" type="application/x-javascript"></script>
+    <script src="./js/osgb.js<?php if(function_exists('js_ver')) print js_ver('js/osgb.js');?>" type="application/x-javascript"></script>
+    <script src="./js/geotools2.js<?php if(function_exists('js_ver')) print js_ver('js/geotools2.js');?>" type="application/x-javascript"></script>
 <SCRIPT>
 window.onresize=function(){set_size()};
 </SCRIPT>
@@ -1356,7 +1356,7 @@ $gunload = "backtoSituation(); clearInterval(i_interval); clearInterval(s_interv
 <BODY onLoad = "loadData(); location.href = '#top';" onUnload = "<?php print $gunload;?>";>
 <?php include "./incs/links.inc.php"; ?>
 <DIV id='screenname' style='display: none;'>Incidents Screen</DIV>
-<SCRIPT TYPE="application/x-javascript" src="./js/wz_tooltip.js"></SCRIPT>
+<SCRIPT TYPE="application/x-javascript" src="./js/wz_tooltip.js<?php if(function_exists('js_ver')) print js_ver('js/wz_tooltip.js');?>"></SCRIPT>
 <DIV ID = "div_ticket_id" STYLE="display:none;"></DIV>
 <DIV ID = "div_assign_id" STYLE="display:none;"></DIV>
 <DIV ID = "div_action_id" STYLE="display:none;"></DIV>

@@ -137,7 +137,7 @@ function set_size() {
 
 <A NAME='top'></A>
 <DIV id='screenname' style='display: none;'>major_incidents</DIV>
-<SCRIPT TYPE="application/x-javascript" src="./js/wz_tooltip.js"></SCRIPT><!-- 1/3/10 -->
+<SCRIPT TYPE="application/x-javascript" src="./js/wz_tooltip.js<?php if(function_exists('js_ver')) print js_ver('js/wz_tooltip.js');?>"></SCRIPT><!-- 1/3/10 -->
 <DIV id = "outer" style='position: absolute; left: 0px; width: 90%;'>
     <DIV id = "leftcol" style='position: relative; left: 10px; float: left;'>
         <DIV id = "misheading" class = 'heading' style='border: 1px outset #707070;'>

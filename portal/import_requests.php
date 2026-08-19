@@ -31,7 +31,7 @@ function get_user_name($the_id) {
     <meta http-equiv=�X-UA-Compatible� content=�IE=EmulateIE7" />
     <META HTTP-EQUIV="Script-date" CONTENT="<?php print date("n/j/y G:i", filemtime(basename(__FILE__)));?>">
     <LINK REL=StyleSheet HREF="../stylesheet.php?version=<?php print time();?>" TYPE="text/css">
-    <SCRIPT SRC="./js/misc_function.js" TYPE="application/x-javascript"></SCRIPT>
+    <SCRIPT SRC="./js/misc_function.js<?php if(function_exists('js_ver')) print js_ver('js/misc_function.js');?>" TYPE="application/x-javascript"></SCRIPT>
     <SCRIPT type="application/x-javascript">
     function CngClass(obj, the_class){
         $(obj).className=the_class;

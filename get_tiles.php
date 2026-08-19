@@ -72,10 +72,10 @@ $tiles = dirToArray('./_osm/tiles');
     .mapcanvas {border: 2px outset #CECECE; display: block;}
     .bannertext {position: relative; left: 5%; background: #707070; color: #FFFFFF; font-size: 24px; font-weight: bold; text-align: center;}
 </style>
-<script src="./js/misc_function.js" type="application/x-javascript"></script>
-<script src="./js/leaflet1/leaflet.js"></script>
-<script src="./js/leaflet1/leaflet-compat.js"></script>
-<script type="application/x-javascript" src="./js/L.Graticule.js"></script>
+<script src="./js/misc_function.js<?php if(function_exists('js_ver')) print js_ver('js/misc_function.js');?>" type="application/x-javascript"></script>
+<script src="./js/leaflet1/leaflet.js<?php if(function_exists('js_ver')) print js_ver('js/leaflet1/leaflet.js');?>"></script>
+<script src="./js/leaflet1/leaflet-compat.js<?php if(function_exists('js_ver')) print js_ver('js/leaflet1/leaflet-compat.js');?>"></script>
+<script type="application/x-javascript" src="./js/L.Graticule.js<?php if(function_exists('js_ver')) print js_ver('js/L.Graticule.js');?>"></script>
 <SCRIPT>
     window.onresize=function(){set_size()};
     window.onload=function(){set_size()};

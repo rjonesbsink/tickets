@@ -200,7 +200,7 @@ if(!$bronze_command) {
     }
 ?>
 <BODY>
-<SCRIPT TYPE="application/x-javascript" src="./js/wz_tooltip.js"></SCRIPT>
+<SCRIPT TYPE="application/x-javascript" src="./js/wz_tooltip.js<?php if(function_exists('js_ver')) print js_ver('js/wz_tooltip.js');?>"></SCRIPT>
     <DIV ID='to_bottom' style='position:fixed; top:2px; left:50px; height: 12px; width: 10px; z-index: 999;' onclick = 'to_bottom()'><IMG SRC='markers/down.png'  BORDER=0 /></DIV>
     <DIV id = "outer" style='position: absolute; left: 0px; width: 90%;'>
         <DIV id = "leftcol" style='position: relative; left: 10px; float: left;'>

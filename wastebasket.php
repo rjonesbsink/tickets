@@ -42,13 +42,13 @@ do_login(basename(__FILE__));
 <!--    <link rel="stylesheet" type="text/css" media="screen" href="css/custom.css" />    -->
     <link rel="stylesheet" type="text/css" media="screen" href="css/ui.jqgrid.css" />
     <LINK REL=StyleSheet HREF="default.css?version=<?php print time();?>" TYPE="text/css">
-    <script src="./js/jquery-1.5.2.min.js" type="text/javascript"></script>
-    <script src="./js/i18n/grid.locale-en.js" type="text/javascript"></script>
-    <script src="./js/jquery.jqGrid.min.js" type="text/javascript"></script>
-    <script src="./js/misc_function.js" type="text/javascript"></script>
-    <script src="./js/OpenLayers.js"></script>
-    <script type="text/javascript" src="./js/proj4js.js"></script>
-    <script type="text/javascript" src="./js/jquery.textarea-expander.js"></script>
+    <script src="./js/jquery-1.5.2.min.js<?php if(function_exists('js_ver')) print js_ver('js/jquery-1.5.2.min.js');?>" type="text/javascript"></script>
+    <script src="./js/i18n/grid.locale-en.js<?php if(function_exists('js_ver')) print js_ver('js/i18n/grid.locale-en.js');?>" type="text/javascript"></script>
+    <script src="./js/jquery.jqGrid.min.js<?php if(function_exists('js_ver')) print js_ver('js/jquery.jqGrid.min.js');?>" type="text/javascript"></script>
+    <script src="./js/misc_function.js<?php if(function_exists('js_ver')) print js_ver('js/misc_function.js');?>" type="text/javascript"></script>
+    <script src="./js/OpenLayers.js<?php if(function_exists('js_ver')) print js_ver('js/OpenLayers.js');?>"></script>
+    <script type="text/javascript" src="./js/proj4js.js<?php if(function_exists('js_ver')) print js_ver('js/proj4js.js');?>"></script>
+    <script type="text/javascript" src="./js/jquery.textarea-expander.js<?php if(function_exists('js_ver')) print js_ver('js/jquery.textarea-expander.js');?>"></script>
     <script type="text/javascript">
     // Here we set a globally the altRows option
     jQuery.extend(jQuery.jgrid.defaults, { altRows:true });

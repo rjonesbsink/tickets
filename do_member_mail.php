@@ -58,8 +58,8 @@ TEXTAREA {FONT-SIZE: 1vw;}
 .row { white-space: nowrap; display: table-row;}
 .cell {display: table-cell; padding-left: 10px; padding-right: 10px;}
 </STYLE>
-<SCRIPT SRC="./js/jss.js"></SCRIPT>
-<SCRIPT SRC="./js/misc_function.js"></SCRIPT>
+<SCRIPT SRC="./js/jss.js<?php if(function_exists('js_ver')) print js_ver('js/jss.js');?>"></SCRIPT>
+<SCRIPT SRC="./js/misc_function.js<?php if(function_exists('js_ver')) print js_ver('js/misc_function.js');?>"></SCRIPT>
 <SCRIPT>
     var viewportwidth, viewportheight;
     window.onresize=function(){set_size()};

@@ -34,8 +34,8 @@ if($istest) {
 <META HTTP-EQUIV="Pragma" CONTENT="NO-CACHE">
 <META HTTP-EQUIV="Content-Script-Type"    CONTENT="application/x-javascript">
 <LINK REL=StyleSheet HREF="stylesheet.php?version=<?php print time();?>" TYPE="text/css">
-<SCRIPT TYPE="application/x-javascript" SRC="./js/jss.js"></SCRIPT>
-<SCRIPT TYPE="application/x-javascript" SRC="./js/misc_function.js"></SCRIPT>
+<SCRIPT TYPE="application/x-javascript" SRC="./js/jss.js<?php if(function_exists('js_ver')) print js_ver('js/jss.js');?>"></SCRIPT>
+<SCRIPT TYPE="application/x-javascript" SRC="./js/misc_function.js<?php if(function_exists('js_ver')) print js_ver('js/misc_function.js');?>"></SCRIPT>
 <SCRIPT>
 var viewportwidth;
 var viewportheight;
@@ -57,7 +57,7 @@ if (empty ($_POST)) {
         $temp = explode("\n", $text);
         $nr_lines = intval(count($temp) + 2);
 ?>
-    <SCRIPT src="./js/multiSelect.js"></SCRIPT>
+    <SCRIPT src="./js/multiSelect.js<?php if(function_exists('js_ver')) print js_ver('js/multiSelect.js');?>"></SCRIPT>
 
     <SCRIPT>
     String.prototype.trim = function () {

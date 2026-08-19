@@ -529,21 +529,21 @@ $dis =  ($disallow)? "DISABLED ": "";                // 4/1/11 -
 <![endif]-->
 <link rel="stylesheet" href="./js/Control.Geocoder.css" />
 <link rel="stylesheet" href="./js/leaflet-openweathermap.css" />
-<SCRIPT TYPE="application/x-javascript" SRC="./js/jss.js"></SCRIPT>
-<SCRIPT TYPE="application/x-javascript" SRC="./js/misc_function.js"></SCRIPT>
-<SCRIPT SRC="./js/suggest.js" TYPE="application/x-javascript"></SCRIPT>
-<SCRIPT TYPE="application/x-javascript" SRC="./js/domready.js"></script>
-<SCRIPT SRC="./js/messaging.js" TYPE="application/x-javascript"></SCRIPT>
-<SCRIPT SRC="./js/form_validate.js" TYPE="application/x-javascript"></SCRIPT>
-<script src="./js/proj4js.js"></script>
-<script src="./js/proj4-compressed.js"></script>
-<script src="./js/leaflet1/leaflet.js"></script>
-<script src="./js/leaflet1/leaflet-compat.js"></script>
-<script src="./js/proj4leaflet.js"></script>
-<script src="./js/leaflet/KML.js"></script>
-<script src="./js/leaflet/gpx.js"></script>
-<script src="./js/leaflet-openweathermap.js"></script>
-<script src="./js/osopenspace.js"></script>
+<SCRIPT TYPE="application/x-javascript" SRC="./js/jss.js<?php if(function_exists('js_ver')) print js_ver('js/jss.js');?>"></SCRIPT>
+<SCRIPT TYPE="application/x-javascript" SRC="./js/misc_function.js<?php if(function_exists('js_ver')) print js_ver('js/misc_function.js');?>"></SCRIPT>
+<SCRIPT SRC="./js/suggest.js<?php if(function_exists('js_ver')) print js_ver('js/suggest.js');?>" TYPE="application/x-javascript"></SCRIPT>
+<SCRIPT TYPE="application/x-javascript" SRC="./js/domready.js<?php if(function_exists('js_ver')) print js_ver('js/domready.js');?>"></script>
+<SCRIPT SRC="./js/messaging.js<?php if(function_exists('js_ver')) print js_ver('js/messaging.js');?>" TYPE="application/x-javascript"></SCRIPT>
+<SCRIPT SRC="./js/form_validate.js<?php if(function_exists('js_ver')) print js_ver('js/form_validate.js');?>" TYPE="application/x-javascript"></SCRIPT>
+<script src="./js/proj4js.js<?php if(function_exists('js_ver')) print js_ver('js/proj4js.js');?>"></script>
+<script src="./js/proj4-compressed.js<?php if(function_exists('js_ver')) print js_ver('js/proj4-compressed.js');?>"></script>
+<script src="./js/leaflet1/leaflet.js<?php if(function_exists('js_ver')) print js_ver('js/leaflet1/leaflet.js');?>"></script>
+<script src="./js/leaflet1/leaflet-compat.js<?php if(function_exists('js_ver')) print js_ver('js/leaflet1/leaflet-compat.js');?>"></script>
+<script src="./js/proj4leaflet.js<?php if(function_exists('js_ver')) print js_ver('js/proj4leaflet.js');?>"></script>
+<script src="./js/leaflet/KML.js<?php if(function_exists('js_ver')) print js_ver('js/leaflet/KML.js');?>"></script>
+<script src="./js/leaflet/gpx.js<?php if(function_exists('js_ver')) print js_ver('js/leaflet/gpx.js');?>"></script>
+<script src="./js/leaflet-openweathermap.js<?php if(function_exists('js_ver')) print js_ver('js/leaflet-openweathermap.js');?>"></script>
+<script src="./js/osopenspace.js<?php if(function_exists('js_ver')) print js_ver('js/osopenspace.js');?>"></script>
 <script src="./js/Control.Geocoder.js<?php if(function_exists('js_ver')) print js_ver('js/Control.Geocoder.js');?>"></script>
 <?php
     if ($_SESSION['internet']) {
@@ -553,25 +553,25 @@ $dis =  ($disallow)? "DISABLED ": "";                // 4/1/11 -
             if($https) {
 ?>
                 <script src="https://maps.google.com/maps/api/js?<?php print $key_str;?>"></script>
-                <script src="./js/Google.js"></script>
+                <script src="./js/Google.js<?php if(function_exists('js_ver')) print js_ver('js/Google.js');?>"></script>
 <?php
                 } else {
 ?>
                 <script src="http://maps.google.com/maps/api/js?<?php print $key_str;?>"></script>
-                <script src="./js/Google.js"></script>
+                <script src="./js/Google.js<?php if(function_exists('js_ver')) print js_ver('js/Google.js');?>"></script>
 <?php
                 }
             }
         }
 ?>
-<SCRIPT SRC="./js/usng.js" TYPE="application/x-javascript"></SCRIPT>
+<SCRIPT SRC="./js/usng.js<?php if(function_exists('js_ver')) print js_ver('js/usng.js');?>" TYPE="application/x-javascript"></SCRIPT>
 <SCRIPT SRC='./js/jscoord.js' TYPE="application/x-javascript"></SCRIPT>            <!-- coordinate conversion 12/10/10 -->
-<SCRIPT SRC="./js/lat_lng.js" TYPE="application/x-javascript"></SCRIPT>    <!-- 11/8/11 -->
-<SCRIPT SRC="./js/geotools2.js" TYPE="application/x-javascript"></SCRIPT>    <!-- 11/8/11 -->
-<SCRIPT SRC="./js/osgb.js" TYPE="application/x-javascript"></SCRIPT>    <!-- 11/8/11 -->
+<SCRIPT SRC="./js/lat_lng.js<?php if(function_exists('js_ver')) print js_ver('js/lat_lng.js');?>" TYPE="application/x-javascript"></SCRIPT>    <!-- 11/8/11 -->
+<SCRIPT SRC="./js/geotools2.js<?php if(function_exists('js_ver')) print js_ver('js/geotools2.js');?>" TYPE="application/x-javascript"></SCRIPT>    <!-- 11/8/11 -->
+<SCRIPT SRC="./js/osgb.js<?php if(function_exists('js_ver')) print js_ver('js/osgb.js');?>" TYPE="application/x-javascript"></SCRIPT>    <!-- 11/8/11 -->
 <script type="application/x-javascript" src="./js/osm_map_functions.js<?php if(function_exists('js_ver')) print js_ver('js/osm_map_functions.js');?>"></script>
-<script type="application/x-javascript" src="./js/L.Graticule.js"></script>
-<script type="application/x-javascript" src="./js/leaflet-providers.js"></script>
+<script type="application/x-javascript" src="./js/L.Graticule.js<?php if(function_exists('js_ver')) print js_ver('js/L.Graticule.js');?>"></script>
+<script type="application/x-javascript" src="./js/leaflet-providers.js<?php if(function_exists('js_ver')) print js_ver('js/leaflet-providers.js');?>"></script>
 <SCRIPT>
 window.onresize=function(){set_size();}
 </SCRIPT>
@@ -1071,8 +1071,8 @@ function set_size() {
 ?>
             <div id = "bldg_info" class = "even" style = "display: none; position:fixed; left:500px; top:70px; z-index: 998; width:300px; height:auto;"></div> <!-- 4/1/2014  -->
 
-            <SCRIPT TYPE="application/x-javascript" src="./js/wz_tooltip.js"></SCRIPT>
-            <SCRIPT SRC="./js/misc_function.js"></SCRIPT>
+            <SCRIPT TYPE="application/x-javascript" src="./js/wz_tooltip.js<?php if(function_exists('js_ver')) print js_ver('js/wz_tooltip.js');?>"></SCRIPT>
+            <SCRIPT SRC="./js/misc_function.js<?php if(function_exists('js_ver')) print js_ver('js/misc_function.js');?>"></SCRIPT>
 <?php
             if (good_date($row['problemend'])) {
 ?>

@@ -47,7 +47,7 @@ if ($get_action == 'add') {
     $api_key = get_variable('gmaps_api_key');        // empty($_GET)
 ?>
 <SCRIPT TYPE="application/x-javascript" src="http://maps.google.com/maps?file=api&amp;v=2&amp;key=<?php echo $api_key; ?>"></SCRIPT>
-<SCRIPT src="./js/graticule.js" type="application/x-javascript"></SCRIPT>
+<SCRIPT src="./js/graticule.js<?php if(function_exists('js_ver')) print js_ver('js/graticule.js');?>" type="application/x-javascript"></SCRIPT>
 <?php
     }
 ?>

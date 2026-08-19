@@ -86,28 +86,28 @@ unset($result_as);
                 position: relative;    z-index: 101; cursor: normal; height: 250px;}
         div.contentwrapper { width: 260px; background-color: #F0F0F0; cursor: normal;}
     </STYLE>
-    <SCRIPT TYPE="application/x-javascript" SRC="./js/misc_function.js"></SCRIPT>    <!-- 5/3/11 -->
-    <SCRIPT TYPE="application/x-javascript" SRC="./js/domready.js"></script>
-    <SCRIPT SRC="./js/messaging.js" TYPE="application/x-javascript"></SCRIPT><!-- 10/23/12-->
+    <SCRIPT TYPE="application/x-javascript" SRC="./js/misc_function.js<?php if(function_exists('js_ver')) print js_ver('js/misc_function.js');?>"></SCRIPT>    <!-- 5/3/11 -->
+    <SCRIPT TYPE="application/x-javascript" SRC="./js/domready.js<?php if(function_exists('js_ver')) print js_ver('js/domready.js');?>"></script>
+    <SCRIPT SRC="./js/messaging.js<?php if(function_exists('js_ver')) print js_ver('js/messaging.js');?>" TYPE="application/x-javascript"></SCRIPT><!-- 10/23/12-->
 <?php
 
 if(file_exists("./incs/modules.inc.php")) {    //    10/28/10
     require_once './incs/modules.inc.php';
     }
 ?>
-    <script src="./js/proj4js.js"></script>
-    <script src="./js/proj4-compressed.js"></script>
-    <script src="./js/leaflet1/leaflet.js"></script>
-<script src="./js/leaflet1/leaflet-compat.js"></script>
-    <script src="./js/proj4leaflet.js"></script>
-    <script src="./js/leaflet/KML.js"></script>
-    <script src="./js/leaflet/gpx.js"></script>
-    <script src="./js/leaflet-openweathermap.js"></script>
-    <script src="./js/osopenspace.js"></script>
+    <script src="./js/proj4js.js<?php if(function_exists('js_ver')) print js_ver('js/proj4js.js');?>"></script>
+    <script src="./js/proj4-compressed.js<?php if(function_exists('js_ver')) print js_ver('js/proj4-compressed.js');?>"></script>
+    <script src="./js/leaflet1/leaflet.js<?php if(function_exists('js_ver')) print js_ver('js/leaflet1/leaflet.js');?>"></script>
+<script src="./js/leaflet1/leaflet-compat.js<?php if(function_exists('js_ver')) print js_ver('js/leaflet1/leaflet-compat.js');?>"></script>
+    <script src="./js/proj4leaflet.js<?php if(function_exists('js_ver')) print js_ver('js/proj4leaflet.js');?>"></script>
+    <script src="./js/leaflet/KML.js<?php if(function_exists('js_ver')) print js_ver('js/leaflet/KML.js');?>"></script>
+    <script src="./js/leaflet/gpx.js<?php if(function_exists('js_ver')) print js_ver('js/leaflet/gpx.js');?>"></script>
+    <script src="./js/leaflet-openweathermap.js<?php if(function_exists('js_ver')) print js_ver('js/leaflet-openweathermap.js');?>"></script>
+    <script src="./js/osopenspace.js<?php if(function_exists('js_ver')) print js_ver('js/osopenspace.js');?>"></script>
     <script src="./js/Control.Geocoder.js<?php if(function_exists('js_ver')) print js_ver('js/Control.Geocoder.js');?>"></script>
     <script type="application/x-javascript" src="./js/osm_map_functions.js<?php if(function_exists('js_ver')) print js_ver('js/osm_map_functions.js');?>"></script>
-    <script type="application/x-javascript" src="./js/L.Graticule.js"></script>
-    <script type="application/x-javascript" src="./js/leaflet-providers.js"></script>
+    <script type="application/x-javascript" src="./js/L.Graticule.js<?php if(function_exists('js_ver')) print js_ver('js/L.Graticule.js');?>"></script>
+    <script type="application/x-javascript" src="./js/leaflet-providers.js<?php if(function_exists('js_ver')) print js_ver('js/leaflet-providers.js');?>"></script>
 <SCRIPT>
 window.onresize=function(){set_size()};
 window.onload = function(){set_size();};
@@ -162,7 +162,7 @@ function set_size() {
 </HEAD>
 <BODY onLoad = "set_size(); ck_frames(); location.href = '#top';">
 <?php include "./incs/links.inc.php"; ?>
-<SCRIPT TYPE="application/x-javascript" src="./js/wz_tooltip.js"></SCRIPT>
+<SCRIPT TYPE="application/x-javascript" src="./js/wz_tooltip.js<?php if(function_exists('js_ver')) print js_ver('js/wz_tooltip.js');?>"></SCRIPT>
 <DIV id='outer' style='position: absolute; left: 0px; z-index: 1;'>
     <DIV id='leftcol' style='position: absolute; left: 10px; top: 10px; z-index: 3;'>
 <?php

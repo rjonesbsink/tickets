@@ -59,24 +59,24 @@ unset($result);
             if($https) {
 ?>
                 <script src="https://maps.google.com/maps/api/js?<?php print $key_str;?>"></script>
-                <script src="./js/Google.js"></script>
+                <script src="./js/Google.js<?php if(function_exists('js_ver')) print js_ver('js/Google.js');?>"></script>
 <?php
                 } else {
 ?>
                 <script src="http://maps.google.com/maps/api/js?<?php print $key_str;?>"></script>
-                <script src="./js/Google.js"></script>
+                <script src="./js/Google.js<?php if(function_exists('js_ver')) print js_ver('js/Google.js');?>"></script>
 <?php
                 }
             }
         }
 ?>
-    <SCRIPT SRC="./js/usng.js"             TYPE="application/x-javascript"></SCRIPT>
-    <SCRIPT SRC="./js/lat_lng.js"         TYPE="application/x-javascript"></SCRIPT>
-    <SCRIPT SRC="./js/geotools2.js"     TYPE="application/x-javascript"></SCRIPT>
-    <SCRIPT SRC="./js/osgb.js"             TYPE="application/x-javascript"></SCRIPT>
+    <SCRIPT SRC="./js/usng.js<?php if(function_exists('js_ver')) print js_ver('js/usng.js');?>"             TYPE="application/x-javascript"></SCRIPT>
+    <SCRIPT SRC="./js/lat_lng.js<?php if(function_exists('js_ver')) print js_ver('js/lat_lng.js');?>"         TYPE="application/x-javascript"></SCRIPT>
+    <SCRIPT SRC="./js/geotools2.js<?php if(function_exists('js_ver')) print js_ver('js/geotools2.js');?>"     TYPE="application/x-javascript"></SCRIPT>
+    <SCRIPT SRC="./js/osgb.js<?php if(function_exists('js_ver')) print js_ver('js/osgb.js');?>"             TYPE="application/x-javascript"></SCRIPT>
     <SCRIPT SRC='./js/misc_function.js' TYPE='application/x-javascript'></SCRIPT>
-    <script type="application/x-javascript" src="./js/L.Graticule.js"></script>
-    <SCRIPT SRC="./js/domready.js"        TYPE="application/x-javascript" ></script>
+    <script type="application/x-javascript" src="./js/L.Graticule.js<?php if(function_exists('js_ver')) print js_ver('js/L.Graticule.js');?>"></script>
+    <SCRIPT SRC="./js/domready.js<?php if(function_exists('js_ver')) print js_ver('js/domready.js');?>"        TYPE="application/x-javascript" ></script>
     <SCRIPT>
     var map;        // note global
     var theBounds = <?php echo json_encode(get_tile_bounds("./_osm/tiles")); ?>;
@@ -1497,8 +1497,8 @@ var buttons_html = "";
 ?>
         </HEAD>
         <BODY onLoad = "ck_frames();" ><!-- <?php echo __LINE__ ;?> -->
-        <SCRIPT TYPE="application/x-javascript" src="./js/wz_tooltip.js"></SCRIPT>
-        <SCRIPT TYPE="application/x-javascript" src="./js/elabel_v3.js"></SCRIPT>
+        <SCRIPT TYPE="application/x-javascript" src="./js/wz_tooltip.js<?php if(function_exists('js_ver')) print js_ver('js/wz_tooltip.js');?>"></SCRIPT>
+        <SCRIPT TYPE="application/x-javascript" src="./js/elabel_v3.js<?php if(function_exists('js_ver')) print js_ver('js/elabel_v3.js');?>"></SCRIPT>
         <A NAME='top'>        <!-- 11/11/09 -->
 <?php
         print "<SPAN STYLE = 'margin-left:100px;'>{$caption}</SPAN>";

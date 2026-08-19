@@ -30,7 +30,7 @@ $the_level = (isset($_SESSION['level'])) ? $_SESSION['level'] : 0 ;
 require_once($the_inc);
 print do_calls();        // call signs to JS array for validation
 ?>
-<SCRIPT SRC="./js/form_validate.js" TYPE="application/x-javascript"></SCRIPT>
+<SCRIPT SRC="./js/form_validate.js<?php if(function_exists('js_ver')) print js_ver('js/form_validate.js');?>" TYPE="application/x-javascript"></SCRIPT>
 <SCRIPT>
 window.onresize=function(){set_size()};
 </SCRIPT>

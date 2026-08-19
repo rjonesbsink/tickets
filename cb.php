@@ -29,8 +29,8 @@ $day_night = ((array_key_exists('day_night', ($_SESSION))) && ($_SESSION['day_ni
     table.scrollable thead tr.secondline {position: absolute; left: -1px; top: 20px; }
     table.fixedheadscrolling th {text-align: left; border-left: 1px solid #999;}
     </STYLE>
-    <SCRIPT TYPE="application/x-javascript" SRC="./js/jss.js"></SCRIPT>
-    <SCRIPT TYPE="application/x-javascript" SRC="./js/misc_function.js"></SCRIPT>
+    <SCRIPT TYPE="application/x-javascript" SRC="./js/jss.js<?php if(function_exists('js_ver')) print js_ver('js/jss.js');?>"></SCRIPT>
+    <SCRIPT TYPE="application/x-javascript" SRC="./js/misc_function.js<?php if(function_exists('js_ver')) print js_ver('js/misc_function.js');?>"></SCRIPT>
 <?php
 require_once './incs/all_forms_js_variables.inc.php';
 ?>

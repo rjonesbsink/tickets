@@ -50,7 +50,7 @@ LABEL {width: 40%; display: inline-block; vertical-align: top; font-weight: bold
 LEGEND {font-weight: bold; font-size: 14px; padding: 5px; background: #0000FF; border: 3px inset #FFFFFF; color: #FFFFFF; border-radius: 20px 20px; }
 TEXTAREA {clear: both;    font-size: 1em;}
 </STYLE>
-<script src="./js/misc_function.js" type="application/x-javascript"></script>
+<script src="./js/misc_function.js<?php if(function_exists('js_ver')) print js_ver('js/misc_function.js');?>" type="application/x-javascript"></script>
 </HEAD>
 <BODY>
     <DIV id='outer'>

@@ -86,8 +86,8 @@ function check_training_allocation($id, $type, $skill_id) {
 TD {vertical-align: top;}
 TR {vertical-align: top;}
 </STYLE>
-<SCRIPT TYPE="application/x-javascript" SRC="../js/jss.js"></SCRIPT>
-<script type="text/javascript"src="../js/misc_function.js"></script>
+<SCRIPT TYPE="application/x-javascript" SRC="../js/jss.js<?php if(function_exists('js_ver')) print js_ver('js/jss.js');?>"></SCRIPT>
+<script type="text/javascript"src="../js/misc_function.js<?php if(function_exists('js_ver')) print js_ver('js/misc_function.js');?>"></script>
 <SCRIPT>
 function CngClass(obj, the_class){
     $(obj).className=the_class;

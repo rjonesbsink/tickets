@@ -36,8 +36,8 @@ if (empty($_POST)) {
     $result = db_query($query, [$id]);
     $row = $result ? $result->fetch_assoc() : null;
 ?>
-<SCRIPT TYPE="application/x-javascript" SRC="./js/jss.js"></SCRIPT>
-<SCRIPT TYPE="application/x-javascript" SRC="./js/misc_function.js"></SCRIPT>
+<SCRIPT TYPE="application/x-javascript" SRC="./js/jss.js<?php if(function_exists('js_ver')) print js_ver('js/jss.js');?>"></SCRIPT>
+<SCRIPT TYPE="application/x-javascript" SRC="./js/misc_function.js<?php if(function_exists('js_ver')) print js_ver('js/misc_function.js');?>"></SCRIPT>
 <SCRIPT>
      String.prototype.trim = function () {
         return this.replace(/^\s*(\S*(\s+\S+)*)\s*$/, "$1");

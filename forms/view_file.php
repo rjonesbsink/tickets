@@ -19,10 +19,10 @@ $result = db_query($query, [$id]);$row = $result ? stripslashes_deep($result->fe
 
 ?>
 <LINK REL=StyleSheet HREF="../default.css?version=<?php print time();?>" TYPE="text/css">
-<script src="../js/jquery-1.5.2.min.js" type="text/javascript"></script>
-<script type="text/javascript" src="../js/jquery.textarea-expander.js"></script>
-<script src="../js/misc_function.js" type="text/javascript"></script>
-<SCRIPT TYPE="application/x-javascript" SRC="../js/jss.js"></SCRIPT>
+<script src="../js/jquery-1.5.2.min.js<?php if(function_exists('js_ver')) print js_ver('js/jquery-1.5.2.min.js');?>" type="text/javascript"></script>
+<script type="text/javascript" src="../js/jquery.textarea-expander.js<?php if(function_exists('js_ver')) print js_ver('js/jquery.textarea-expander.js');?>"></script>
+<script src="../js/misc_function.js<?php if(function_exists('js_ver')) print js_ver('js/misc_function.js');?>" type="text/javascript"></script>
+<SCRIPT TYPE="application/x-javascript" SRC="../js/jss.js<?php if(function_exists('js_ver')) print js_ver('js/jss.js');?>"></SCRIPT>
         </HEAD>
         <BODY>
             <DIV id='topbar' style='position: fixed; top: 0px; left: 0px; width: 99%; z-index: 999; background-color: #DEDEDE; border: 2px outset #CECECE;'>

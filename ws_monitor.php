@@ -50,7 +50,7 @@ while ($row_users2 = stripslashes_deep($result_users2->fetch_assoc()))     {
      <link rel="stylesheet" href="./js/leaflet/leaflet.ie.css" />
 <![endif]-->
 <LINK REL=StyleSheet HREF="./css/stylesheet.php?version=<?php print time();?>" TYPE="text/css">
-<SCRIPT SRC="./js/misc_function.js"></SCRIPT>    <!-- 1/6/11 JSON call-->
+<SCRIPT SRC="./js/misc_function.js<?php if(function_exists('js_ver')) print js_ver('js/misc_function.js');?>"></SCRIPT>    <!-- 1/6/11 JSON call-->
     <script>
     function sleep(milliseconds) {
         var start = new Date().getTime();

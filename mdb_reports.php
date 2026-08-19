@@ -20,8 +20,8 @@ else {
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 <title>Tickets Membership Database</title>
 <LINK REL=StyleSheet HREF="stylesheet.php?version=<?php print time();?>" TYPE="text/css">
-<SCRIPT TYPE="application/x-javascript" SRC="./js/jss.js"></SCRIPT>
-<script src="./js/misc_function.js" type="text/javascript"></script>
+<SCRIPT TYPE="application/x-javascript" SRC="./js/jss.js<?php if(function_exists('js_ver')) print js_ver('js/jss.js');?>"></SCRIPT>
+<script src="./js/misc_function.js<?php if(function_exists('js_ver')) print js_ver('js/misc_function.js');?>" type="text/javascript"></script>
 <script type="text/javascript">
 <SCRIPT>
 window.onresize=function(){set_size()};

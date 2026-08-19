@@ -7,7 +7,7 @@ if(can_edit()) {
     $map_width = $right_col_width * .8;
     $map_height = $right_col_width * .8;
 ?>
-    <script src="./js/misc_function.js" type="text/javascript"></script>
+    <script src="./js/misc_function.js<?php if(function_exists('js_ver')) print js_ver('js/misc_function.js');?>" type="text/javascript"></script>
     <SCRIPT>
     window.onresize=function(){set_size()};
     var map, minimap, latLng, marker, viewportwidth, viewportheight, outerwidth, outerheight, mapWidth, mapHeight, colwidth, leftcolwidth, rightcolwidth;

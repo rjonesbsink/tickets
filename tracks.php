@@ -302,27 +302,27 @@ $key_str = (safe_strlen($api_key) == 39)?  "key={$api_key}&" : "";
         .leaflet-control-layers-expanded .leaflet-control-layers-list {height: auto; display: block; position: relative; margin-bottom: 20px;}
         .centerbuttons {width: 80px; font-size: 1.2em;}
     </STYLE>
-    <SCRIPT TYPE="application/x-javascript" SRC="./js/jss.js"></SCRIPT>
-    <SCRIPT TYPE="application/x-javascript" SRC="./js/misc_function.js"></SCRIPT>
-    <SCRIPT TYPE="application/x-javascript" SRC="./js/domready.js"></script>
-    <SCRIPT TYPE="application/x-javascript" SRC="./js/messaging.js"></SCRIPT>
+    <SCRIPT TYPE="application/x-javascript" SRC="./js/jss.js<?php if(function_exists('js_ver')) print js_ver('js/jss.js');?>"></SCRIPT>
+    <SCRIPT TYPE="application/x-javascript" SRC="./js/misc_function.js<?php if(function_exists('js_ver')) print js_ver('js/misc_function.js');?>"></SCRIPT>
+    <SCRIPT TYPE="application/x-javascript" SRC="./js/domready.js<?php if(function_exists('js_ver')) print js_ver('js/domready.js');?>"></script>
+    <SCRIPT TYPE="application/x-javascript" SRC="./js/messaging.js<?php if(function_exists('js_ver')) print js_ver('js/messaging.js');?>"></SCRIPT>
 <?php
 if(file_exists("./incs/modules.inc.php")) {
     require_once './incs/modules.inc.php';
     }
 ?>
-    <script type="application/x-javascript" src="./js/proj4js.js"></script>
-    <script type="application/x-javascript" src="./js/proj4-compressed.js"></script>
-    <script type="application/x-javascript" src="./js/leaflet1/leaflet.js"></script>
-<script type="application/x-javascript" src="./js/leaflet1/leaflet-compat.js"></script>
-    <script type="application/x-javascript" src="./js/proj4leaflet.js"></script>
-    <script type="application/x-javascript" src="./js/leaflet/KML.js"></script>
-    <script type="application/x-javascript" src="./js/leaflet/gpx.js"></script>
-    <script type="application/x-javascript" src="./js/osopenspace.js"></script>
-    <script type="application/x-javascript" src="./js/leaflet-openweathermap.js"></script>
+    <script type="application/x-javascript" src="./js/proj4js.js<?php if(function_exists('js_ver')) print js_ver('js/proj4js.js');?>"></script>
+    <script type="application/x-javascript" src="./js/proj4-compressed.js<?php if(function_exists('js_ver')) print js_ver('js/proj4-compressed.js');?>"></script>
+    <script type="application/x-javascript" src="./js/leaflet1/leaflet.js<?php if(function_exists('js_ver')) print js_ver('js/leaflet1/leaflet.js');?>"></script>
+<script type="application/x-javascript" src="./js/leaflet1/leaflet-compat.js<?php if(function_exists('js_ver')) print js_ver('js/leaflet1/leaflet-compat.js');?>"></script>
+    <script type="application/x-javascript" src="./js/proj4leaflet.js<?php if(function_exists('js_ver')) print js_ver('js/proj4leaflet.js');?>"></script>
+    <script type="application/x-javascript" src="./js/leaflet/KML.js<?php if(function_exists('js_ver')) print js_ver('js/leaflet/KML.js');?>"></script>
+    <script type="application/x-javascript" src="./js/leaflet/gpx.js<?php if(function_exists('js_ver')) print js_ver('js/leaflet/gpx.js');?>"></script>
+    <script type="application/x-javascript" src="./js/osopenspace.js<?php if(function_exists('js_ver')) print js_ver('js/osopenspace.js');?>"></script>
+    <script type="application/x-javascript" src="./js/leaflet-openweathermap.js<?php if(function_exists('js_ver')) print js_ver('js/leaflet-openweathermap.js');?>"></script>
     <script type="application/x-javascript" src="./js/Control.Geocoder.js<?php if(function_exists('js_ver')) print js_ver('js/Control.Geocoder.js');?>"></script>
-    <script type="application/x-javascript" src="./js/usng.js"></script>
-    <script type="application/x-javascript" src="./js/osgb.js"></script>
+    <script type="application/x-javascript" src="./js/usng.js<?php if(function_exists('js_ver')) print js_ver('js/usng.js');?>"></script>
+    <script type="application/x-javascript" src="./js/osgb.js<?php if(function_exists('js_ver')) print js_ver('js/osgb.js');?>"></script>
 <?php
     if ($_SESSION['internet']) {
         $api_key = get_variable('gmaps_api_key');
@@ -331,21 +331,21 @@ if(file_exists("./incs/modules.inc.php")) {
             if($https) {
 ?>
                 <script src="https://maps.google.com/maps/api/js?<?php print $key_str;?>"></script>
-                <script src="./js/Google.js"></script>
+                <script src="./js/Google.js<?php if(function_exists('js_ver')) print js_ver('js/Google.js');?>"></script>
 <?php
                 } else {
 ?>
                 <script src="http://maps.google.com/maps/api/js?<?php print $key_str;?>"></script>
-                <script src="./js/Google.js"></script>
+                <script src="./js/Google.js<?php if(function_exists('js_ver')) print js_ver('js/Google.js');?>"></script>
 <?php
                 }
             }
         }
 ?>
     <script type="application/x-javascript" src="./js/osm_map_functions.js<?php if(function_exists('js_ver')) print js_ver('js/osm_map_functions.js');?>"></script>
-    <script type="application/x-javascript" src="./js/L.Graticule.js"></script>
-    <script type="application/x-javascript" src="./js/leaflet-providers.js"></script>
-    <script type="application/x-javascript" src="./js/geotools2.js"></script>
+    <script type="application/x-javascript" src="./js/L.Graticule.js<?php if(function_exists('js_ver')) print js_ver('js/L.Graticule.js');?>"></script>
+    <script type="application/x-javascript" src="./js/leaflet-providers.js<?php if(function_exists('js_ver')) print js_ver('js/leaflet-providers.js');?>"></script>
+    <script type="application/x-javascript" src="./js/geotools2.js<?php if(function_exists('js_ver')) print js_ver('js/geotools2.js');?>"></script>
     <SCRIPT>
     var user = "<?php print $_SESSION['user'];?>";
     var level = "<?php print $_SESSION['level'];?>";

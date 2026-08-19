@@ -64,8 +64,8 @@ $tick_id = (isset($_REQUEST['ticket_id'])) ? sanitize_int($_REQUEST['ticket_id']
         .hover     { margin-left: 4px;  font: normal 12px Arial, Helvetica, sans-serif; color:#000000; border: 1px inset #FFFFFF;
                     padding: 4px 0.5em;text-decoration: none; float: left; background-color: #DEE3E7;font-weight: bolder;}
     </STYLE>
-    <SCRIPT TYPE="application/x-javascript" SRC="./js/jss.js"></SCRIPT>
-    <SCRIPT SRC="./js/misc_function.js" type="application/x-javascript"></SCRIPT>    <!-- 6/10/11 -->
+    <SCRIPT TYPE="application/x-javascript" SRC="./js/jss.js<?php if(function_exists('js_ver')) print js_ver('js/jss.js');?>"></SCRIPT>
+    <SCRIPT SRC="./js/misc_function.js<?php if(function_exists('js_ver')) print js_ver('js/misc_function.js');?>" type="application/x-javascript"></SCRIPT>    <!-- 6/10/11 -->
     <SCRIPT>
     window.onresize=function(){set_size()};
 

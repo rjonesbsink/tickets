@@ -18,7 +18,7 @@ BODY {FONT-SIZE: 2vw;}
 .plain {float: right; vertical-align: middle; display: inline-block; width: 100px; font-size: 12px;}
 .hover {float: right; vertical-align: middle; display: inline-block; width: 100px; font-size: 12px;}
 </STYLE>
-<SCRIPT SRC="./js/misc_function.js" TYPE="application/x-javascript"></SCRIPT>
+<SCRIPT SRC="./js/misc_function.js<?php if(function_exists('js_ver')) print js_ver('js/misc_function.js');?>" TYPE="application/x-javascript"></SCRIPT>
 </HEAD>
 <BODY>
     <DIV id='outer' class='even' style='height: 90%; padding: 10px;'>

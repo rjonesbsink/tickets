@@ -132,7 +132,7 @@ function found_user() {
         .config_cell_butts    { align: center; display: table-cell; border: 1px solid; padding: 3px; color: #000000; background: #FFFFFF;}
         .error_page    { text-align: center; font-weight: bold; font-size: 2em; position: absolute; left: 2%; top: 50%; width: 96%;}
         </STYLE>
-    <SCRIPT SRC="./js/misc_function.js" type="application/x-javascript"></SCRIPT>
+    <SCRIPT SRC="./js/misc_function.js<?php if(function_exists('js_ver')) print js_ver('js/misc_function.js');?>" type="application/x-javascript"></SCRIPT>
 <SCRIPT>
     function out_frames() {        //  onLoad = "out_frames()"
         if (top.location != location) top.location.href = document.location.href;

@@ -144,7 +144,7 @@ function do_tab(tabid, suffix, lat, lng) {
 <A NAME='top'></A>
 <DIV id='screenname' style='display: none;'>Map Markup</DIV>
 <DIV ID='to_bottom' style="position: fixed; top: 20px; left: 20px; height: 12px; width: 10px;" onclick = "location.href = '#bottom';"><IMG SRC="markers/down.png" BORDER=0 ID = "down"/></div>
-<SCRIPT TYPE="application/x-javascript" src="./js/wz_tooltip.js"></SCRIPT><!-- 1/3/10 -->
+<SCRIPT TYPE="application/x-javascript" src="./js/wz_tooltip.js<?php if(function_exists('js_ver')) print js_ver('js/wz_tooltip.js');?>"></SCRIPT><!-- 1/3/10 -->
     <DIV id='outer' style='position: relative; left: 0px;'>
         <DIV id = "leftcol" style='position: relative; left: 10px; float: left;'>
             <DIV id='mmarkupheading' class = 'heading' style='border: 1px outset #707070;'>

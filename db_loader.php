@@ -330,8 +330,8 @@ table.scrollable thead tr {position: absolute; left: -1px; top: 0px; }
 table.fixedheadscrolling th {text-align: left; border-left: 1px solid #999;}
 
 </STYLE>
-<SCRIPT TYPE="application/x-javascript" SRC="./js/jss.js"></SCRIPT>
-<SCRIPT TYPE="application/x-javascript" SRC="./js/misc_function.js"></SCRIPT>
+<SCRIPT TYPE="application/x-javascript" SRC="./js/jss.js<?php if(function_exists('js_ver')) print js_ver('js/jss.js');?>"></SCRIPT>
+<SCRIPT TYPE="application/x-javascript" SRC="./js/misc_function.js<?php if(function_exists('js_ver')) print js_ver('js/misc_function.js');?>"></SCRIPT>
 <SCRIPT type="text/javascript">
 window.onresize=function(){set_size()};
 var viewportwidth, viewportheight, outerWidth, outerHeight, colWidth, colHeight;

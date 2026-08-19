@@ -26,8 +26,8 @@ require_once(isset($_SESSION['fip']) ? $_SESSION['fip'] : './incs/functions.inc.
 .bar { background-color: #DEE3E7; color: #000000; cursor: move; font-weight: bold; padding: 2px 1em 2px 1em;  z-index:1000; }
 .content { padding: 1em; }
 </STYLE>
-<SCRIPT TYPE="application/x-javascript" SRC="./js/jss.js"></SCRIPT>
-<SCRIPT SRC="./js/misc_function.js" type="application/x-javascript"></SCRIPT>
+<SCRIPT TYPE="application/x-javascript" SRC="./js/jss.js<?php if(function_exists('js_ver')) print js_ver('js/jss.js');?>"></SCRIPT>
+<SCRIPT SRC="./js/misc_function.js<?php if(function_exists('js_ver')) print js_ver('js/misc_function.js');?>" type="application/x-javascript"></SCRIPT>
 <SCRIPT>
 function get_new_colors() {                                // 4/5/11
     window.location.href = '<?php print basename(__FILE__);?>';

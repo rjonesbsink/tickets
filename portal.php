@@ -71,19 +71,19 @@ function get_user_name($the_id) {
     .plain_listheader     {color:#000000; border: 1px outset #606060;    text-decoration: none; background-color: #CECECE; font-weight: bolder; cursor: pointer;    }
     .hover_listheader     {color:#000000; border: 1px inset #606060; text-decoration: none; background-color: #DEE3E7; font-weight: bolder; cursor: pointer; }
 </STYLE>
-<SCRIPT TYPE="application/x-javascript" SRC="./js/jss.js"></SCRIPT>
-<SCRIPT TYPE="application/x-javascript" SRC="./js/misc_function.js"></SCRIPT>
-<SCRIPT TYPE="application/x-javascript" SRC="./js/domready.js"></script>
-<SCRIPT SRC="./js/messaging.js" TYPE="application/x-javascript"></SCRIPT>
-<script src="./js/proj4js.js"></script>
-<script src="./js/proj4-compressed.js"></script>
-<script src="./js/leaflet1/leaflet.js"></script>
-<script src="./js/leaflet1/leaflet-compat.js"></script>
-<script src="./js/proj4leaflet.js"></script>
-<script src="./js/leaflet/KML.js"></script>
-<script src="./js/leaflet/gpx.js"></script>
-<script src="./js/osopenspace.js"></script>
-<script src="./js/leaflet-openweathermap.js"></script>
+<SCRIPT TYPE="application/x-javascript" SRC="./js/jss.js<?php if(function_exists('js_ver')) print js_ver('js/jss.js');?>"></SCRIPT>
+<SCRIPT TYPE="application/x-javascript" SRC="./js/misc_function.js<?php if(function_exists('js_ver')) print js_ver('js/misc_function.js');?>"></SCRIPT>
+<SCRIPT TYPE="application/x-javascript" SRC="./js/domready.js<?php if(function_exists('js_ver')) print js_ver('js/domready.js');?>"></script>
+<SCRIPT SRC="./js/messaging.js<?php if(function_exists('js_ver')) print js_ver('js/messaging.js');?>" TYPE="application/x-javascript"></SCRIPT>
+<script src="./js/proj4js.js<?php if(function_exists('js_ver')) print js_ver('js/proj4js.js');?>"></script>
+<script src="./js/proj4-compressed.js<?php if(function_exists('js_ver')) print js_ver('js/proj4-compressed.js');?>"></script>
+<script src="./js/leaflet1/leaflet.js<?php if(function_exists('js_ver')) print js_ver('js/leaflet1/leaflet.js');?>"></script>
+<script src="./js/leaflet1/leaflet-compat.js<?php if(function_exists('js_ver')) print js_ver('js/leaflet1/leaflet-compat.js');?>"></script>
+<script src="./js/proj4leaflet.js<?php if(function_exists('js_ver')) print js_ver('js/proj4leaflet.js');?>"></script>
+<script src="./js/leaflet/KML.js<?php if(function_exists('js_ver')) print js_ver('js/leaflet/KML.js');?>"></script>
+<script src="./js/leaflet/gpx.js<?php if(function_exists('js_ver')) print js_ver('js/leaflet/gpx.js');?>"></script>
+<script src="./js/osopenspace.js<?php if(function_exists('js_ver')) print js_ver('js/osopenspace.js');?>"></script>
+<script src="./js/leaflet-openweathermap.js<?php if(function_exists('js_ver')) print js_ver('js/leaflet-openweathermap.js');?>"></script>
 <script src="./js/Control.Geocoder.js<?php if(function_exists('js_ver')) print js_ver('js/Control.Geocoder.js');?>"></script>
 <?php
     if ($_SESSION['internet']) {
@@ -93,23 +93,23 @@ function get_user_name($the_id) {
             if($https) {
 ?>
                 <script src="https://maps.google.com/maps/api/js?<?php print $key_str;?>"></script>
-                <script src="./js/Google.js"></script>
+                <script src="./js/Google.js<?php if(function_exists('js_ver')) print js_ver('js/Google.js');?>"></script>
 <?php
                 } else {
 ?>
                 <script src="http://maps.google.com/maps/api/js?<?php print $key_str;?>"></script>
-                <script src="./js/Google.js"></script>
+                <script src="./js/Google.js<?php if(function_exists('js_ver')) print js_ver('js/Google.js');?>"></script>
 <?php
                 }
             }
         }
 ?>
 <script type="application/x-javascript" src="./js/osm_map_functions.js<?php if(function_exists('js_ver')) print js_ver('js/osm_map_functions.js');?>"></script>
-<script type="application/x-javascript" src="./js/L.Graticule.js"></script>
-<script type="application/x-javascript" src="./js/leaflet-providers.js"></script>
-<script type="application/x-javascript" src="./js/usng.js"></script>
-<script type="application/x-javascript" src="./js/osgb.js"></script>
-<script type="application/x-javascript" src="./js/geotools2.js"></script>
+<script type="application/x-javascript" src="./js/L.Graticule.js<?php if(function_exists('js_ver')) print js_ver('js/L.Graticule.js');?>"></script>
+<script type="application/x-javascript" src="./js/leaflet-providers.js<?php if(function_exists('js_ver')) print js_ver('js/leaflet-providers.js');?>"></script>
+<script type="application/x-javascript" src="./js/usng.js<?php if(function_exists('js_ver')) print js_ver('js/usng.js');?>"></script>
+<script type="application/x-javascript" src="./js/osgb.js<?php if(function_exists('js_ver')) print js_ver('js/osgb.js');?>"></script>
+<script type="application/x-javascript" src="./js/geotools2.js<?php if(function_exists('js_ver')) print js_ver('js/geotools2.js');?>"></script>
 <?php
 require_once './incs/all_forms_js_variables.inc.php';
 ?>
@@ -1440,7 +1440,7 @@ if((!isset($_SESSION)) && (empty($_POST))) {
 
     <BODY style='overflow: hidden;' onLoad="out_frames();" onUnload='do_unload();'>
         <FORM NAME="go" action="#" TARGET = "main"></FORM>
-        <SCRIPT TYPE="application/x-javascript" src="./js/wz_tooltip.js"></SCRIPT>
+        <SCRIPT TYPE="application/x-javascript" src="./js/wz_tooltip.js<?php if(function_exists('js_ver')) print js_ver('js/wz_tooltip.js');?>"></SCRIPT>
         <DIV id='outer' style='position: absolute; top: 0px; text-align: center;'>
             <DIV id='tophalf' style='position: relative; top: 0px; width: 100%; font-size: 1em; z-index: 998; overflow: hidden; cursor: default;'>
                 <DIV id='banner' style='background-color: #707070; vertical-align: middle; cursor: default;'><SPAN class='heading' style='font-size: 1.5em; vertical-align: middle; cursor: default;'>Tickets <?php print get_text('Service User');?> <?php print get_text('Portal');?></SPAN>

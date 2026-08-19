@@ -521,7 +521,7 @@ function show_ticket($id,$print='false', $search = false) {                     
     $lat = $row['lat']; $lng = $row['lng'];
 ?>
     <SCRIPT SRC='../js/usng.js' TYPE='application/x-javascript'></SCRIPT>
-    <SCRIPT SRC="../js/graticule_V3.js" type="application/x-javascript"></SCRIPT>
+    <SCRIPT SRC="../js/graticule_V3.js<?php if(function_exists('js_ver')) print js_ver('js/graticule_V3.js');?>" type="application/x-javascript"></SCRIPT>
     <SCRIPT>
     var grid;
 

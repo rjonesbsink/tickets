@@ -58,8 +58,8 @@ function add_allocation($id, $type, $skill_id, $completed, $refresh, $freq) {
 TD {vertical-align: top;}
 TR {vertical-align: top;}
 </STYLE>
-<SCRIPT TYPE="application/x-javascript" SRC="../js/jss.js"></SCRIPT>
-<script type="text/javascript"src="../js/misc_function.js"></script>
+<SCRIPT TYPE="application/x-javascript" SRC="../js/jss.js<?php if(function_exists('js_ver')) print js_ver('js/jss.js');?>"></SCRIPT>
+<script type="text/javascript"src="../js/misc_function.js<?php if(function_exists('js_ver')) print js_ver('js/misc_function.js');?>"></script>
 <SCRIPT>
 var thetype;
 var thepackage;

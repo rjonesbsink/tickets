@@ -173,8 +173,8 @@ p.page { page-break-after: always; }
 table td + td { border-left:2px solid red; }
 div.scrollingArea { max-height: 500px; overflow: auto; overflow-x: hidden;}
 </style>
-<SCRIPT TYPE="application/x-javascript" SRC="./js/jss.js"></SCRIPT>
-<SCRIPT TYPE="application/x-javascript" SRC="./js/misc_function.js"></SCRIPT>
+<SCRIPT TYPE="application/x-javascript" SRC="./js/jss.js<?php if(function_exists('js_ver')) print js_ver('js/jss.js');?>"></SCRIPT>
+<SCRIPT TYPE="application/x-javascript" SRC="./js/misc_function.js<?php if(function_exists('js_ver')) print js_ver('js/misc_function.js');?>"></SCRIPT>
 <SCRIPT>
     window.onresize=function(){set_size()};
 <?php
@@ -574,7 +574,7 @@ div.scrollingArea { max-height: 500px; overflow: auto; overflow-x: hidden;}
     </HEAD>
 <BODY onLoad = "ck_frames();" style='overflow-x: hidden;'>
 <?php include "./incs/links.inc.php"; ?>
-<SCRIPT TYPE="application/x-javascript" src="./js/wz_tooltip.js"></SCRIPT> <!-- 10/2/10 -->
+<SCRIPT TYPE="application/x-javascript" src="./js/wz_tooltip.js<?php if(function_exists('js_ver')) print js_ver('js/wz_tooltip.js');?>"></SCRIPT> <!-- 10/2/10 -->
 
 <A NAME="top" />
 <DIV ID='to_bottom' style="position:fixed; top:20px; left:10px; height: 12px; width: 10px; z-index: 9999;" onclick = "location.href = '#bottom';">

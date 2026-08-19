@@ -50,8 +50,8 @@ $get_action = (empty($_GET['action']))? "form" : sanitize_string($_GET['action']
     .but_container{width: 99%; border: 1px solid black; text-align: center; position: fixed; top: 5px; left: 1px; z-index: 999; padding: 5px; background-color: rgb(0%,0%,0%); background-color: rgba(0%, 0%, 0%, 0.5);}
     .midline {vertical-align: middle; display: inline-block; width: 100px;}
 </STYLE>
-<SCRIPT TYPE="application/x-javascript" SRC="./js/jss.js"></SCRIPT>
-<SCRIPT TYPE="application/x-javascript" SRC="./js/misc_function.js"></SCRIPT>
+<SCRIPT TYPE="application/x-javascript" SRC="./js/jss.js<?php if(function_exists('js_ver')) print js_ver('js/jss.js');?>"></SCRIPT>
+<SCRIPT TYPE="application/x-javascript" SRC="./js/misc_function.js<?php if(function_exists('js_ver')) print js_ver('js/misc_function.js');?>"></SCRIPT>
 <SCRIPT>
 window.onresize=function(){set_size()};
 

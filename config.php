@@ -278,27 +278,27 @@ function dump_db()
             width: 120px;
         }
     </STYLE>
-    <SCRIPT TYPE="application/x-javascript" SRC="./js/jss.js"></SCRIPT>
-    <SCRIPT SRC="./js/misc_function.js"></SCRIPT>
-    <SCRIPT SRC="./js/usng.js"></SCRIPT>
+    <SCRIPT TYPE="application/x-javascript" SRC="./js/jss.js<?php if(function_exists('js_ver')) print js_ver('js/jss.js');?>"></SCRIPT>
+    <SCRIPT SRC="./js/misc_function.js<?php if(function_exists('js_ver')) print js_ver('js/misc_function.js');?>"></SCRIPT>
+    <SCRIPT SRC="./js/usng.js<?php if(function_exists('js_ver')) print js_ver('js/usng.js');?>"></SCRIPT>
     <SCRIPT SRC='./js/md5.js'></SCRIPT>
     <SCRIPT SRC='./js/jscoord.js'></SCRIPT>
-    <SCRIPT SRC="./js/jscolor/jscolor.js"></SCRIPT>
-    <script TYPE="application/x-javascript" SRC="./js/misc_function.js"></script>
-    <script TYPE="application/x-javascript" SRC="./js/domready.js"></script>
+    <SCRIPT SRC="./js/jscolor/jscolor.js<?php if(function_exists('js_ver')) print js_ver('js/jscolor/jscolor.js');?>"></SCRIPT>
+    <script TYPE="application/x-javascript" SRC="./js/misc_function.js<?php if(function_exists('js_ver')) print js_ver('js/misc_function.js');?>"></script>
+    <script TYPE="application/x-javascript" SRC="./js/domready.js<?php if(function_exists('js_ver')) print js_ver('js/domready.js');?>"></script>
     <script type="application/x-javascript" src="./js/osm_map_functions.js<?php if(function_exists('js_ver')) print js_ver('js/osm_map_functions.js');?>"></script>
-    <script src="./js/proj4js.js"></script>
-    <script src="./js/proj4-compressed.js"></script>
-    <script src="./js/leaflet1/leaflet.js"></script>
-<script src="./js/leaflet1/leaflet-compat.js"></script>
-    <script src="./js/proj4leaflet.js"></script>
-    <script src="./js/leaflet/KML.js"></script>
-    <script src="./js/leaflet/gpx.js"></script>
-    <script src="./js/leaflet-openweathermap.js"></script>
-    <script src="./js/osopenspace.js"></script>
+    <script src="./js/proj4js.js<?php if(function_exists('js_ver')) print js_ver('js/proj4js.js');?>"></script>
+    <script src="./js/proj4-compressed.js<?php if(function_exists('js_ver')) print js_ver('js/proj4-compressed.js');?>"></script>
+    <script src="./js/leaflet1/leaflet.js<?php if(function_exists('js_ver')) print js_ver('js/leaflet1/leaflet.js');?>"></script>
+<script src="./js/leaflet1/leaflet-compat.js<?php if(function_exists('js_ver')) print js_ver('js/leaflet1/leaflet-compat.js');?>"></script>
+    <script src="./js/proj4leaflet.js<?php if(function_exists('js_ver')) print js_ver('js/proj4leaflet.js');?>"></script>
+    <script src="./js/leaflet/KML.js<?php if(function_exists('js_ver')) print js_ver('js/leaflet/KML.js');?>"></script>
+    <script src="./js/leaflet/gpx.js<?php if(function_exists('js_ver')) print js_ver('js/leaflet/gpx.js');?>"></script>
+    <script src="./js/leaflet-openweathermap.js<?php if(function_exists('js_ver')) print js_ver('js/leaflet-openweathermap.js');?>"></script>
+    <script src="./js/osopenspace.js<?php if(function_exists('js_ver')) print js_ver('js/osopenspace.js');?>"></script>
     <script src="./js/Control.Geocoder.js<?php if(function_exists('js_ver')) print js_ver('js/Control.Geocoder.js');?>"></script>
-    <script type="application/x-javascript" src="./js/L.Graticule.js"></script>
-    <script type="application/x-javascript" src="./js/leaflet-providers.js"></script>
+    <script type="application/x-javascript" src="./js/L.Graticule.js<?php if(function_exists('js_ver')) print js_ver('js/L.Graticule.js');?>"></script>
+    <script type="application/x-javascript" src="./js/leaflet-providers.js<?php if(function_exists('js_ver')) print js_ver('js/leaflet-providers.js');?>"></script>
     <?php
     require_once './incs/all_forms_js_variables.inc.php';
     ?>
@@ -3614,7 +3614,7 @@ $_echo .= "\n\n-- end  end  end  end  end  end  end  end  end  end  end  end  en
             print "</HEAD>\n<BODY onLoad = 'ck_frames()'>\n";
     include "./incs/links.inc.php";
             ?>
-            <SCRIPT TYPE="application/x-javascript" src="./js/wz_tooltip.js"></SCRIPT>
+            <SCRIPT TYPE="application/x-javascript" src="./js/wz_tooltip.js<?php if(function_exists('js_ver')) print js_ver('js/wz_tooltip.js');?>"></SCRIPT>
         <?php
         if (array_key_exists('do_db', ($_POST))) {
 

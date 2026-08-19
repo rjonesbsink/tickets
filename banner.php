@@ -60,7 +60,7 @@ tr.front                     {height: 18px; }
 .style1 {background-color:transparent;font-weight:bold;border:0px black solid;white-space:nowrap; font-size : 1.5em; font-family:"arial"; opacity: 0.75; font-style:italic}
 </STYLE>
 
-<SCRIPT SRC="./js/jscolor/jscolor.js"  type="application/x-javascript"></SCRIPT>
+<SCRIPT SRC="./js/jscolor/jscolor.js<?php if(function_exists('js_ver')) print js_ver('js/jscolor/jscolor.js');?>"  type="application/x-javascript"></SCRIPT>
 <?php
     if ($_SESSION['internet']) {
         $api_key = get_variable('gmaps_api_key');
@@ -69,25 +69,25 @@ tr.front                     {height: 18px; }
             if($https) {
 ?>
                 <script src="https://maps.google.com/maps/api/js?<?php print $key_str;?>"></script>
-                <script src="./js/Google.js"></script>
+                <script src="./js/Google.js<?php if(function_exists('js_ver')) print js_ver('js/Google.js');?>"></script>
 <?php
                 } else {
 ?>
                 <script src="http://maps.google.com/maps/api/js?<?php print $key_str;?>"></script>
-                <script src="./js/Google.js"></script>
+                <script src="./js/Google.js<?php if(function_exists('js_ver')) print js_ver('js/Google.js');?>"></script>
 <?php
                 }
             }
         }
 ?>
-<SCRIPT SRC="./js/usng.js" TYPE="application/x-javascript"></SCRIPT>    <!-- 8/23/08 -->
-<SCRIPT SRC="./js/lat_lng.js" TYPE="application/x-javascript"></SCRIPT>    <!-- 11/8/11 -->
-<SCRIPT SRC="./js/geotools2.js" TYPE="application/x-javascript"></SCRIPT>    <!-- 11/8/11 -->
-<SCRIPT SRC="./js/osgb.js" TYPE="application/x-javascript"></SCRIPT>    <!-- 11/8/11 -->
+<SCRIPT SRC="./js/usng.js<?php if(function_exists('js_ver')) print js_ver('js/usng.js');?>" TYPE="application/x-javascript"></SCRIPT>    <!-- 8/23/08 -->
+<SCRIPT SRC="./js/lat_lng.js<?php if(function_exists('js_ver')) print js_ver('js/lat_lng.js');?>" TYPE="application/x-javascript"></SCRIPT>    <!-- 11/8/11 -->
+<SCRIPT SRC="./js/geotools2.js<?php if(function_exists('js_ver')) print js_ver('js/geotools2.js');?>" TYPE="application/x-javascript"></SCRIPT>    <!-- 11/8/11 -->
+<SCRIPT SRC="./js/osgb.js<?php if(function_exists('js_ver')) print js_ver('js/osgb.js');?>" TYPE="application/x-javascript"></SCRIPT>    <!-- 11/8/11 -->
 <SCRIPT SRC='./js/graticule_V3.js' type='application/x-javascript'></SCRIPT>
 <SCRIPT SRC='./js/misc_function.js' type='application/x-javascript'></SCRIPT>  <!-- 4/14/10 -->
-<SCRIPT SRC="./js/domready.js"        TYPE="application/x-javascript" ></script>
-<SCRIPT SRC="./js/gmaps_v3_init.js"    TYPE="application/x-javascript" ></script>
+<SCRIPT SRC="./js/domready.js<?php if(function_exists('js_ver')) print js_ver('js/domready.js');?>"        TYPE="application/x-javascript" ></script>
+<SCRIPT SRC="./js/gmaps_v3_init.js<?php if(function_exists('js_ver')) print js_ver('js/gmaps_v3_init.js');?>"    TYPE="application/x-javascript" ></script>
 <SCRIPT src = "./js/elabel_v3.js"></SCRIPT>
 <SCRIPT>
     var map;        // note global

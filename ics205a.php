@@ -102,8 +102,8 @@ function template_205a ($item) {
 <META HTTP-EQUIV="Content-Script-Type"    CONTENT="application/x-javascript">
 <LINK REL=StyleSheet HREF="stylesheet.php?version=<?php print time();?>" TYPE="text/css">
 <script src = "./js/jquery-1.4.2.min.js"></script>
-<script src="./js/jss.js" TYPE="application/x-javascript"></script>
-<script src="./js/misc_function.js" TYPE="application/x-javascript"></script>
+<script src="./js/jss.js<?php if(function_exists('js_ver')) print js_ver('js/jss.js');?>" TYPE="application/x-javascript"></script>
+<script src="./js/misc_function.js<?php if(function_exists('js_ver')) print js_ver('js/misc_function.js');?>" TYPE="application/x-javascript"></script>
 <SCRIPT>
 String.prototype.trim = function () {
     return this.replace(/^\s*(\S*(\s+\S+)*)\s*$/, "$1");

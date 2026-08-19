@@ -46,7 +46,7 @@
     </STYLE>
     <SCRIPT SRC='./js/md5.js'></SCRIPT>                <!-- 11/30/08 -->
     <SCRIPT SRC='./js/jscoord.js'></SCRIPT>        <!-- coordinate conversion 12/4/10 -->
-    <SCRIPT SRC="./js/jscolor/jscolor.js"></SCRIPT>                <!-- 01/24/11 -->
+    <SCRIPT SRC="./js/jscolor/jscolor.js<?php if(function_exists('js_ver')) print js_ver('js/jscolor/jscolor.js');?>"></SCRIPT>                <!-- 01/24/11 -->
 
     <SCRIPT>
     function $() {                                    // 7/11/10

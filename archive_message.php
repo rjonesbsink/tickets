@@ -56,8 +56,8 @@ $now = mysql_format_date(time() - (intval(get_variable('delta_mins'))*60));
 <META HTTP-EQUIV="Pragma" CONTENT="NO-CACHE">
 <META HTTP-EQUIV="Content-Script-Type"    CONTENT="application/x-javascript">
 <LINK REL=StyleSheet HREF="stylesheet.php?version=<?php print time();?>" TYPE="text/css">
-<SCRIPT SRC="./js/messaging.js" TYPE="application/x-javascript"></SCRIPT>
-<SCRIPT SRC="./js/misc_function.js" TYPE="application/x-javascript"></SCRIPT>
+<SCRIPT SRC="./js/messaging.js<?php if(function_exists('js_ver')) print js_ver('js/messaging.js');?>" TYPE="application/x-javascript"></SCRIPT>
+<SCRIPT SRC="./js/misc_function.js<?php if(function_exists('js_ver')) print js_ver('js/misc_function.js');?>" TYPE="application/x-javascript"></SCRIPT>
 <SCRIPT>
 var sep = "";
 function reply_button() {

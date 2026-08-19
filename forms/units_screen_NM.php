@@ -118,7 +118,7 @@ function pageLoaded() {
 
 <A NAME='top'></A>
 <DIV id='screenname' style='display: none;'>responders</DIV>
-<SCRIPT TYPE="application/x-javascript" src="./js/wz_tooltip.js"></SCRIPT><!-- 1/3/10 -->
+<SCRIPT TYPE="application/x-javascript" src="./js/wz_tooltip.js<?php if(function_exists('js_ver')) print js_ver('js/wz_tooltip.js');?>"></SCRIPT><!-- 1/3/10 -->
 
 <DIV ID = "div_ticket_id" STYLE="display:none;"></DIV>    <!-- 3/23/12 -->
 <DIV ID = "div_assign_id" STYLE="display:none;"></DIV>
