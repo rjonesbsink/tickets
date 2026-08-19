@@ -77,7 +77,6 @@ $the_level = (isset($_SESSION['level'])) ? $_SESSION['level'] : 0 ;
 <script type="application/x-javascript" src="./js/leaflet/gpx.js"></script>
 <script type="application/x-javascript" src="./js/osopenspace.js"></script>
 <script type="application/x-javascript" src="./js/leaflet-openweathermap.js"></script>
-<script type="application/x-javascript" src="./js/esri-leaflet.js"></script>
 <script type="application/x-javascript" src="./js/Control.Geocoder.js<?php if(function_exists('js_ver')) print js_ver('js/Control.Geocoder.js');?>"></script>
 <script type="application/x-javascript" src="./js/usng.js"></script>
 <script type="application/x-javascript" src="./js/osgb.js"></script>

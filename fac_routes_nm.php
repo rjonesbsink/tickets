@@ -283,7 +283,6 @@ function do_fac($id) {
     <!--[if lte IE 8]>
          <link rel="stylesheet" href="./js/leaflet/leaflet.ie.css" />
     <![endif]-->
-    <link rel="stylesheet" href="./js/leaflet/leaflet-routing-machine_2.css" />
     <link rel="stylesheet" href="./js/Control.Geocoder.css" />
     <link rel="stylesheet" href="./js/leaflet-openweathermap.css" />
     <STYLE>
@@ -335,13 +334,11 @@ function do_fac($id) {
     <script src="./js/proj4-compressed.js"></script>
     <script src="./js/leaflet1/leaflet.js"></script>
 <script src="./js/leaflet1/leaflet-compat.js"></script>
-    <script src="./js/leaflet/leaflet-routing-machine_2.js"></script>
     <script src="./js/proj4leaflet.js"></script>
     <script src="./js/leaflet/KML.js"></script>
     <script src="./js/leaflet/gpx.js"></script>
     <script src="./js/osopenspace.js"></script>
     <script src="./js/leaflet-openweathermap.js"></script>
-    <script src="./js/esri-leaflet.js"></script>
     <script src="./js/Control.Geocoder.js<?php if(function_exists('js_ver')) print js_ver('js/Control.Geocoder.js');?>"></script>
 <?php
     if ($_SESSION['internet']) {

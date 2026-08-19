@@ -515,7 +515,6 @@ else {
     <script src="./js/leaflet/gpx.js"></script>
     <script src="./js/osopenspace.js"></script>
     <script src="./js/leaflet-openweathermap.js"></script>
-    <script src="./js/esri-leaflet.js"></script>
     <script src="./js/Control.Geocoder.js<?php if(function_exists('js_ver')) print js_ver('js/Control.Geocoder.js');?>"></script>
 <?php
     if ($_SESSION['internet']) {

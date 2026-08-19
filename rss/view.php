@@ -74,7 +74,6 @@ $iconurl = $icons_dir . $type_icon;
 	<script src="../js/proj4leaflet.js"></script>
 	<script src="../js/leaflet/KML.js"></script>  
 	<script src="../js/leaflet-openweathermap.js"></script>
-	<script src="../js/esri-leaflet.js"></script>
 	<script src="../js/OSOpenspace.js"></script>
 	<script src="../js/Control.Geocoder.js<?php if(function_exists('js_ver')) print js_ver('js/Control.Geocoder.js');?>"></script>
 	<script type="text/javascript" src="../js/osm_map_functions.js.php"></script>

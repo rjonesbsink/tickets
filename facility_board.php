@@ -72,7 +72,6 @@ function get_user_name($the_id) {
 <script type="application/x-javascript" src="./js/leaflet/gpx.js"></script>
 <script type="application/x-javascript" src="./js/osopenspace.js"></script>
 <script type="application/x-javascript" src="./js/leaflet-openweathermap.js"></script>
-<script type="application/x-javascript" src="./js/esri-leaflet.js"></script>
 <script type="application/x-javascript" src="./js/Control.Geocoder.js<?php if(function_exists('js_ver')) print js_ver('js/Control.Geocoder.js');?>"></script>
 <?php
     if ($_SESSION['internet']) {

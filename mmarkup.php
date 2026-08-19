@@ -74,7 +74,6 @@ $mapmode = $_GET['mapmode'] ?? $_POST['mapmode'] ?? null;
     <SCRIPT src="./js/leaflet/KML.js"></SCRIPT>
     <script src="./js/leaflet/gpx.js"></script>
     <SCRIPT src="./js/leaflet-openweathermap.js"></SCRIPT>
-    <SCRIPT src="./js/esri-leaflet.js"></SCRIPT>
     <SCRIPT src="./js/OSOpenspace.js"></SCRIPT>
     <script src="./js/Control.Geocoder.js<?php if(function_exists('js_ver')) print js_ver('js/Control.Geocoder.js');?>"></script>
     <script type="application/x-javascript" src="./js/usng.js"></script>

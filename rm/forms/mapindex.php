@@ -76,7 +76,6 @@
 <SCRIPT SRC='../js/geotools2.js' TYPE="application/x-javascript" ></SCRIPT>
 <SCRIPT SRC='../js/osgb.js' TYPE="text/javascript"></SCRIPT>
 <SCRIPT SRC='../js/leaflet-openweathermap.js' TYPE="text/javascript"></SCRIPT>
-<SCRIPT SRC='../js/esri-leaflet.js' TYPE="text/javascript"></SCRIPT>
 
 <?php
     if ($_SESSION['internet']) {
