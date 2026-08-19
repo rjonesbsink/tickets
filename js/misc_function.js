@@ -152,6 +152,19 @@ UK	 [2]
 		}
 
 	
+//	The block below used to assign straight over the global JSON, replacing the
+//	browser's native object -- which provides parse/stringify -- with one that
+//	only provides decode/encode. misc_function.js loads on 131 pages, so
+//	JSON.parse was undefined across the whole app and any library relying on it
+//	failed. Leaflet Routing Machine did exactly that:
+//	  'Error parsing OSRM response: TypeError: JSON.parse is not a function'
+//	which is why the facility board ETA never resolved.
+//
+//	The legacy implementation is left untouched -- it still supplies the
+//	decode/encode names this codebase calls in ~40 places -- it is just no
+//	longer allowed to destroy the native object.
+var __nativeJSON = (typeof JSON !== 'undefined' && JSON && typeof JSON.parse === 'function') ? JSON : null;
+
 JSON = new function(){	
 	
 	/* Section: Methods - Public */	
@@ -393,6 +406,18 @@ JSON = new function(){
 	try{rc=new RegExp('^("(\\\\.|[^"\\\\\\n\\r])*?"|[,:{}\\[\\]0-9.\\-+Eaeflnr-u \\n\\r\\t])+?$')}	
 	catch(z){rc=/^(true|false|null|\[.*\]|\{.*\}|".*"|\d+|\d+\.\d+)$/}	
 	};
+
+//	Put the native object back, carrying over whatever the legacy one defined
+//	(decode, encode, and anything else) without overwriting parse/stringify.
+//	A browser with no native JSON keeps the legacy shim as before.
+if (__nativeJSON) {
+	for (var __jk in JSON) {
+		if (Object.prototype.hasOwnProperty.call(JSON, __jk) && !(__jk in __nativeJSON)) {
+			__nativeJSON[__jk] = JSON[__jk];
+			}
+		}
+	JSON = __nativeJSON;
+	}
 // __________________  2/19/11  ___________________________
 
 //*****************************************************************************
