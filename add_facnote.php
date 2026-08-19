@@ -78,6 +78,12 @@ if (empty($_POST)) {
         $notes = $row['notes'];
         $existing = 1;
         }
+
+//	add_facnote.php echoed $heading at line 85 without ever assigning it, so
+//	the form's title bar rendered empty (and warned under E_ALL). Matching the
+//	convention the other note/action forms use -- see add_note.php:67 and
+//	action.php:498/605 -- which set it from whether a record already exists.
+$heading = ($existing == 1) ? "Edit Facility Note" : "Add Facility Note";
 ?>
     <BODY onLoad = "document.frm_facnote.frm_origin.focus();">
         <DIV ID='outer'>

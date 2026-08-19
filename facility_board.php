@@ -230,7 +230,10 @@ function setDirections(fromLat, fromLng, toLat, toLng, theDiv) {
             L.latLng(fromLat,fromLng),
             L.latLng(toLat,toLng)
         ]});
+        //	TEMPORARY instrumentation.
+        console.log('ETA setDirections', {from:[fromLat,fromLng], to:[toLat,toLng], div:theDiv});
         window.theDirections.on('routingerror', function(o) {
+            console.log('ETA routingerror', o);
             console.log(o);
             $(theDiv).innerHTML = 'ETA unavailable';
             });
@@ -241,6 +244,7 @@ function setDirections(fromLat, fromLng, toLat, toLng, theDiv) {
         //	its totalTime is seconds, taken from OSRM's `duration`.
         var note = "<BR /><BR /><SPAN style='color: red; width: 80%; display: inline-block;'>Approximate based on tracking data</SPAN>";
         window.theDirections.on('routesfound', function(e) {
+            console.log('ETA routesfound', e && e.routes && e.routes.length, e && e.routes && e.routes[0] && e.routes[0].summary);
             var route = (e && e.routes && e.routes.length) ? e.routes[0] : null;
             var secs = (route && route.summary) ? route.summary.totalTime : null;
             if (typeof secs !== 'number' || !isFinite(secs)) {
