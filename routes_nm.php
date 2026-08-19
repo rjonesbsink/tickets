@@ -535,9 +535,17 @@ else {        // 201-439
 ?>
 
 <SCRIPT>
+//	Guarded exactly as the identical block at the top of this file already is.
+//	In the frm_mode=1 popup there is no parent frameset, so parent.frames
+//	["upper"] is undefined and this threw -- aborting the rest of this script
+//	block, including String.prototype.parseDeg defined just below.
+try {
     parent.frames["upper"].document.getElementById("whom").innerHTML  = "<?php print $_SESSION['user'];?>";
     parent.frames["upper"].document.getElementById("level").innerHTML = "<?php print get_level_text($_SESSION['level']);?>";
     parent.frames["upper"].document.getElementById("script").innerHTML  = "<?php print LessExtension(basename( __FILE__));?>";
+	}
+catch(e) {
+	}
 
     String.prototype.parseDeg = function() {
         if (!isNaN(this)) return Number(this);                                // signed decimal degrees without NSEW
@@ -609,11 +617,26 @@ else {        // 201-439
         var right = document.getElementById('rightcol');
         if (!mid || !right) {return;}
 
-        var cells = right.getElementsByTagName('TD');
+        //	The heading is emitted as <U>Log: <I>name</I></U> inside a heading row.
+        //	Matching on TD text picked up the cell that WRAPS the whole log table
+        //	(979px tall, text starting 'Log: CodeUnitStatusWhen...'), whose centre
+        //	is half a page below the bar itself. Target the <U> instead: it holds
+        //	the heading text and nothing else.
         var target = null;
-        for (var i = 0; i < cells.length; i++) {
-            var txt = cells[i].textContent || cells[i].innerText || '';
-            if (txt.replace(/^\s+/, '').indexOf('Log:') === 0) {target = cells[i]; break;}
+        var us = right.getElementsByTagName('U');
+        for (var i = 0; i < us.length; i++) {
+            var txt = us[i].textContent || us[i].innerText || '';
+            if (txt.replace(/^\s+/, '').indexOf('Log:') === 0) {target = us[i]; break;}
+            }
+        //	Fall back to the shortest TD that starts with 'Log:' -- shortest because
+        //	a wrapping cell is tall and the heading cell is one line.
+        if (!target) {
+            var cells = right.getElementsByTagName('TD');
+            for (var j = 0; j < cells.length; j++) {
+                var ctxt = cells[j].textContent || cells[j].innerText || '';
+                if (ctxt.replace(/^\s+/, '').indexOf('Log:') !== 0) {continue;}
+                if (!target || cells[j].offsetHeight < target.offsetHeight) {target = cells[j];}
+                }
             }
         if (!target) {return;}
 
@@ -622,6 +645,14 @@ else {        // 201-439
         if (!midBox.height || !tgtBox.height) {return;}
 
         var delta = (tgtBox.top + tgtBox.height / 2) - (midBox.top + midBox.height / 2);
+        //	TEMPORARY instrumentation -- remove once the geometry is understood.
+        if (window.console && console.log) {
+            console.log('ALIGN mid.top=' + Math.round(midBox.top) + ' mid.h=' + Math.round(midBox.height) +
+                        ' | log.top=' + Math.round(tgtBox.top) + ' log.h=' + Math.round(tgtBox.height) +
+                        ' | delta=' + Math.round(delta) + ' style.top=' + mid.style.top +
+                        ' | scrollY=' + (window.pageYOffset || 0) +
+                        ' | cell="' + (target.textContent || '').replace(/\s+/g,' ').substring(0,40) + '"');
+            }
         var current = parseFloat(mid.style.top) || 0;
         mid.style.top = (current + delta) + 'px';
         }
