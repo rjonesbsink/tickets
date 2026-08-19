@@ -645,14 +645,6 @@ catch(e) {
         if (!midBox.height || !tgtBox.height) {return;}
 
         var delta = (tgtBox.top + tgtBox.height / 2) - (midBox.top + midBox.height / 2);
-        //	TEMPORARY instrumentation -- remove once the geometry is understood.
-        if (window.console && console.log) {
-            console.log('ALIGN mid.top=' + Math.round(midBox.top) + ' mid.h=' + Math.round(midBox.height) +
-                        ' | log.top=' + Math.round(tgtBox.top) + ' log.h=' + Math.round(tgtBox.height) +
-                        ' | delta=' + Math.round(delta) + ' style.top=' + mid.style.top +
-                        ' | scrollY=' + (window.pageYOffset || 0) +
-                        ' | cell="' + (target.textContent || '').replace(/\s+/g,' ').substring(0,40) + '"');
-            }
         var current = parseFloat(mid.style.top) || 0;
         mid.style.top = (current + delta) + 'px';
         }
