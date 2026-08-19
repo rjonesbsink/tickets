@@ -230,11 +230,26 @@ function setDirections(fromLat, fromLng, toLat, toLng, theDiv) {
             L.latLng(fromLat,fromLng),
             L.latLng(toLat,toLng)
         ]});
-    window.theDirections.on('routingerror', function(o) { console.log(o); });
-    setTimeout(function() {
-        theETA = Math.round(window.totTime / 60) + " Minutes<BR /><BR /><SPAN style='color: red; width: 80%; display: inline-block;'>Approximate based on tracking data</SPAN>";
-        $(theDiv).innerHTML = theETA;
-        },1000);
+        window.theDirections.on('routingerror', function(o) {
+            console.log(o);
+            $(theDiv).innerHTML = 'ETA unavailable';
+            });
+        //	The ETA used to be read from window.totTime after a fixed 1s wait.
+        //	Nothing in this tree ever assigns window.totTime, so the figure was
+        //	always NaN -- and the 1s timer was racing the route request anyway.
+        //	Leaflet Routing Machine fires 'routesfound' carrying the summary;
+        //	its totalTime is seconds, taken from OSRM's `duration`.
+        var note = "<BR /><BR /><SPAN style='color: red; width: 80%; display: inline-block;'>Approximate based on tracking data</SPAN>";
+        window.theDirections.on('routesfound', function(e) {
+            var route = (e && e.routes && e.routes.length) ? e.routes[0] : null;
+            var secs = (route && route.summary) ? route.summary.totalTime : null;
+            if (typeof secs !== 'number' || !isFinite(secs)) {
+                $(theDiv).innerHTML = 'ETA unavailable';
+                return;
+                }
+            var mins = Math.max(1, Math.round(secs / 60));
+            $(theDiv).innerHTML = mins + (mins === 1 ? ' Minute' : ' Minutes') + note;
+            });
     }
 
 function logged_in() {                                // returns boolean
