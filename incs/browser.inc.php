@@ -34,25 +34,43 @@ function checkBrowser($input) {
                     break;
                     }
                 }
-            }
 
-        if (strpos($userAgent, 'linux')) {
-            $platform = 'linux';
-            } else if (strpos($userAgent, 'macintosh') || strpos($userAgent, 'mac platform x')) {
-            $platform = 'mac';
-            } else if (strpos($userAgent, 'windows') || strpos($userAgent, 'win32')) {
-            $platform = 'windows';
-            }
+            if (strpos($userAgent, 'linux')) {
+                $platform = 'linux';
+                } else if (strpos($userAgent, 'macintosh') || strpos($userAgent, 'mac platform x')) {
+                $platform = 'mac';
+                } else if (strpos($userAgent, 'windows') || strpos($userAgent, 'win32')) {
+                $platform = 'windows';
+                } else {
+                $platform = null;
+                }
 
-        if ($input==true) {
-            return array(
-            "browser"      => $navigator,
-            "version"      => $version,
-            "platform"     => $platform,
-            "userAgent"    => $userAgent);
-            } else {
-            return "$navigator $version";
-            }
-        }        // end function
+            if ($input==true) {
+                return array(
+                "browser"      => $navigator,
+                "version"      => $version,
+                "platform"     => $platform,
+                "userAgent"    => $userAgent);
+                } else {
+                return "$navigator $version";
+                }
+            }        // end if match found
     }
-?>
+    // No entry in $browsers matched (e.g. curl, a bot, or an unrecognized
+    // client) -- the loop above fell through every iteration without
+    // ever returning. PHP <8 silently treated the resulting undefined-
+    // variable reads that used to sit here (the return statements were
+    // originally placed OUTSIDE the match check, so they ran using
+    // whatever $navigator/$version happened to be after checking ONLY
+    // "mozilla", the first entry) as E_NOTICE, suppressed by this app's
+    // error_reporting; PHP 8+ promoted that to E_WARNING, leaking
+    // "Undefined variable" text into page output whenever the first
+    // check didn't match (curl, bots, anything without "mozilla" in its
+    // user agent). Real browsers were unaffected -- "mozilla" appears in
+    // nearly every browser's UA string for historical reasons, so the
+    // bug was invisible for actual dispatchers using Chrome/Firefox/Edge.
+    if ($input==true) {
+        return array("browser" => null, "version" => null, "platform" => null, "userAgent" => $userAgent);
+    }
+    return null;
+}

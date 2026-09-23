@@ -73,6 +73,28 @@ if (!function_exists('utf8_decode')) {
 }
 
 // ═══════════════════════════════════════════════════════════════
+//  PHP 8.0+ — convert_cyr_string() REMOVED
+//  Only reached by incs/jpgraph_ttf.inc.php's LanguageConv::Convert()
+//  when LANGUAGE_CYRILLIC is set (not used by this install, English-
+//  language CAD text throughout) — kept as defense-in-depth for
+//  whatever server this ships to. Real ext/mysql-era convert_cyr_string
+//  mapped between koi8-r ('k'), windows-1251 ('w'), and iso8859-5 ('i')
+//  encodings; mb_convert_encoding covers the same three charsets.
+// ═══════════════════════════════════════════════════════════════
+
+if (!function_exists('convert_cyr_string')) {
+    function convert_cyr_string($str, $from, $to) {
+        $map = ['k' => 'KOI8-R', 'w' => 'Windows-1251', 'i' => 'ISO-8859-5', 'a' => 'CP866', 'm' => 'MacCyrillic'];
+        $fromCharset = $map[$from] ?? null;
+        $toCharset = $map[$to] ?? null;
+        if ($fromCharset === null || $toCharset === null || !function_exists('mb_convert_encoding')) {
+            return $str; // Unknown charset code or no mbstring — return unconverted rather than fatal.
+        }
+        return mb_convert_encoding($str, $toCharset, $fromCharset);
+    }
+}
+
+// ═══════════════════════════════════════════════════════════════
 //  PHP 8.1+ — FILTER_SANITIZE_STRING removed
 // ═══════════════════════════════════════════════════════════════
 
